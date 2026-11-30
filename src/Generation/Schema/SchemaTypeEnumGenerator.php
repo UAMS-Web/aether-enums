@@ -248,17 +248,20 @@ final class SchemaTypeEnumGenerator
     private static function readUrlOverHttp(string $url): ?string
     {
         // Both options are PHP's defaults (default_socket_timeout is 60, follow_location is on), so the options only state them
+        // The options are built apart from the context, so that the annotation on the `http` item does not
+        // reach the two options inside it
+        $http = [
+            // The default socket timeout is 60 seconds
+            // @pest-mutate-ignore: DecrementInteger,IncrementInteger,RemoveArrayItem
+            'timeout' => 60,
+            // Redirects are followed by default
+            // @pest-mutate-ignore: RemoveArrayItem
+            'follow_location' => true,
+        ];
         $context = stream_context_create([
             // Equivalent to the default
             // @pest-mutate-ignore: RemoveArrayItem
-            'http' => [
-                // The default socket timeout is 60 seconds
-                // @pest-mutate-ignore: DecrementInteger,IncrementInteger,RemoveArrayItem
-                'timeout' => 60,
-                // Redirects are followed by default
-                // @pest-mutate-ignore: RemoveArrayItem
-                'follow_location' => true,
-            ],
+            'http' => $http,
         ]);
         // An http URL is never searched in the include path, so that flag changes nothing
         // @pest-mutate-ignore: FalseToTrue
@@ -1235,13 +1238,21 @@ PHP;
 
                 // Every description passes through decodeHtmlEntitiesForPhpExport(), which undoes this escaping, so it never shows
                 // @pest-mutate-ignore: BitwiseOrToBitwiseAnd,UnwrapHtmlspecialchars
-                $out .= '<a href="'.htmlspecialchars($url, ENT_QUOTES | ENT_HTML5, 'UTF-8').'" target="_blank" rel="noopener noreferrer">'.htmlspecialchars($m[1][0], ENT_QUOTES | ENT_HTML5, 'UTF-8').'</a>';
+                $href = htmlspecialchars($url, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                // Every description passes through decodeHtmlEntitiesForPhpExport(), which undoes this escaping, so it never shows
+                // @pest-mutate-ignore: BitwiseOrToBitwiseAnd,UnwrapHtmlspecialchars
+                $label = htmlspecialchars($m[1][0], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                $out .= '<a href="'.$href.'" target="_blank" rel="noopener noreferrer">'.$label.'</a>';
             } else {
                 $name = trim($m[3][0]);
                 $url = $schemaOrgBase.rawurlencode($name);
                 // Every description passes through decodeHtmlEntitiesForPhpExport(), which undoes this escaping, so it never shows
                 // @pest-mutate-ignore: BitwiseOrToBitwiseAnd,UnwrapHtmlspecialchars
-                $out .= '<a href="'.htmlspecialchars($url, ENT_QUOTES | ENT_HTML5, 'UTF-8').'" target="_blank" rel="noopener noreferrer">'.htmlspecialchars($name, ENT_QUOTES | ENT_HTML5, 'UTF-8').'</a>';
+                $href = htmlspecialchars($url, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                // Every description passes through decodeHtmlEntitiesForPhpExport(), which undoes this escaping, so it never shows
+                // @pest-mutate-ignore: BitwiseOrToBitwiseAnd,UnwrapHtmlspecialchars
+                $label = htmlspecialchars($name, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                $out .= '<a href="'.$href.'" target="_blank" rel="noopener noreferrer">'.$label.'</a>';
             }
 
             $offset = $pos + $len;
@@ -1902,7 +1913,6 @@ PHP;
             return $prefix.$name;
         }
 
-        // @pest-mutate-ignore: TrueToFalse
         if (in_array(strtolower($name), self::RESERVED_WORDS, true)) {
             return $prefix.$name;
         }

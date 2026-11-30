@@ -168,11 +168,11 @@ final class MimeTypeEnumGenerator
             // Check if this case ID has not been processed yet
             if (! isset($mimeTypesByCaseId[$caseId])) {
                 // Extract category from MIME type (part before the slash)
-                // A MIME type has one slash, so a limit of 3 splits it as a limit of 2 does.
-                // @pest-mutate-ignore: IncrementInteger
                 $category = explode(
                     '/',
                     $mimeType,
+                    // A MIME type has one slash, so a limit of 3 splits it as a limit of 2 does.
+                    // @pest-mutate-ignore: IncrementInteger
                     2
                 )[0];
 
