@@ -7,7 +7,7 @@ use UAMSWeb\Aether\Enums\CanadianProvince;
 /**
  * Behavior of UAMSWeb\Aether\Enums\CanadianProvince: full English names and postal
  * abbreviations (the postal abbreviation is the backing string value). 100%
- * mutation score on UAMSWeb\Aether\Enums\CanadianProvince (2 killable mutants).
+ * mutation score on UAMSWeb\Aether\Enums\CanadianProvince (2 mutants that can be killed).
  *
  * @command  php artisan test --compact tests/Unit/Enums/CanadianProvinceTest.php
  */

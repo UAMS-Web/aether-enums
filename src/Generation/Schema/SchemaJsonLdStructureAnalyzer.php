@@ -34,7 +34,7 @@ namespace UAMSWeb\Aether\Enums\Generation\Schema;
  * Writes schema-jsonld-structure-report.txt (or .json if ANALYZE_OUTPUT=json)
  * and schema-jsonld-all-ids.txt into this class's directory, which also holds
  * the default input. The script refuses to run where the add-on is installed
- * as a host's dependency, so it never writes into the host's `vendor/`. The class has no load-time code, so autoloading or
+ * as a host's dependency, so it never writes into the host's `vendor/`. The class has no load-time code, so loading it through the autoloader or
  * including this file only defines the class (UAMS-Web/uams-statamic-archive#1008).
  */
 final class SchemaJsonLdStructureAnalyzer

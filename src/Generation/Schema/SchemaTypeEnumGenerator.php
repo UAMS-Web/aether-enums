@@ -59,7 +59,7 @@ final class SchemaTypeEnumGenerator
     private const array OWL_DATATYPE_ONLY_RANGE_TYPES = ['Boolean', 'Date', 'DateTime', 'Float', 'Integer', 'Number', 'Time'];
 
     /**
-     * Extra types unioned into SchemaProperty range_includes for eligible properties (sdoowl.py DEFAULTRANGES).
+     * Extra types merged into SchemaProperty range_includes for eligible properties (sdoowl.py DEFAULTRANGES).
      *
      * @var list<string>
      */
@@ -1848,7 +1848,7 @@ PHP;
      * @param  list<string>  $ancestors
      * @param  list<string>  $descendants
      * @param  list<string>  $propertyNames
-     * @param  string  $slug  Sluggified type name for scope handles, URLs
+     * @param  string  $slug  Slug form of the type name for scope handles, URLs
      * @param  string|null  $supersededBy  Local name of the type or property that supersedes this type
      * @param  list<string>  $members  For enumeration types: member local names
      */
@@ -1879,7 +1879,7 @@ PHP;
     }
 
     /**
-     * Sluggify a Schema.org type name (lowercase, spaces and hyphens → underscore).
+     * Slugify a Schema.org type name (lowercase, spaces and hyphens → underscore).
      *
      * @param  string  $typeName  e.g. Thing, 3DModel, Some-Type
      * @return string e.g. thing, 3dmodel, some_type

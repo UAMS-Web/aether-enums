@@ -10,22 +10,61 @@
 # `phpcs` and `phpversion` are the tool and the PHP function the same ci-reusable.yml names (the phpcs job and
 # its inputs, the coverage steps), and `strtolower` is the PHP function inside the Pest mutator name
 # `UnwrapStrtolower` that the pcov-setup skill quotes (UAMS-Web/uams-claude-skills#839).
+# aether-enums: names that cannot be reworded (american-english-prose, first category): Composer vendors and
+# packages (`cweagans`, `maatwebsite`, `mitydigital`, `pestphp`, `shivammathur`, `spatie`, `flysystem`, `paratest`,
+# `testbench`, `sitemapamic`), the Statamic terms `fieldtype`, `fieldtypes` and `stache`, and the PCRE regex engine (`pcre`).
+# Also names that cannot be reworded: `analyse` (PHPStan's `excludePaths.analyse` key), `pathspecs` (git), `vitest`,
+# `uniqid` (the PHP function) and `uamswp` (the organization), the PhpParser node constants `ENCAPSED`, `NULLSAFE` and
+# `VARARG`, and this repository's own vocabulary: `isced`, `isco` and `fips` (the classifications and the Census code
+# the enums are named for), `datatypes`, `wrappable`, `schemaorg`, and the BCP 47 fields `macrolanguage`,
+# `preferredvalue` and `suppressscript`.
 ampcode
+analyse
 cntrl
+cweagans
+datatypes
+encapsed
+fieldtype
+fieldtypes
+fips
+flysystem
 frontmatter
+isced
+isco
 Larastan
 laravel
 Livewire
+maatwebsite
+macrolanguage
+mitydigital
 multisite
+nullsafe
 Packagist
+paratest
+pathspecs
 PCOV
+pcre
+pestphp
 phpcs
 phpstan
 phpunit
 phpversion
+preferredvalue
+schemaorg
+shivammathur
+sitemapamic
+spatie
 sprintf
+stache
 Statamic
 strtolower
+suppressscript
+testbench
 UAMS
+uamswp
+uniqid
+vararg
+vitest
 wcag
 worktrees
+wrappable
