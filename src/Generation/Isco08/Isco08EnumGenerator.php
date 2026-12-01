@@ -591,8 +591,8 @@ final class Isco08EnumGenerator
             $cells = array_map(fn (mixed $cell): string => strtolower(trim($this->toStringValue($cell))), $rows[$i]);
             $joined = '|'.implode('|', $cells).'|';
             // A cell that starts or ends with a candidate holds it; one equal to it does both.
-            $hasCode = array_any($codeHeaderCandidates, fn (string $cand): bool => str_contains($joined, '|'.$cand)
-                || str_contains($joined, $cand.'|'));
+            $hasCode = array_any($codeHeaderCandidates, fn (string $candidate): bool => str_contains($joined, '|'.$candidate)
+                || str_contains($joined, $candidate.'|'));
 
             if (! $hasCode) {
                 continue;

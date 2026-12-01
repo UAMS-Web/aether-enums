@@ -31,7 +31,7 @@ if (! function_exists('pendingArtisan')) {
      * The returned command MUST be chained on directly and never stored in a
      * caller-held variable: a `PendingCommand` runs the command in its destructor,
      * so keeping a reference alive defers the run past the assertions that follow.
-     * Returning it unstored lets it destruct at the end of the caller's statement.
+     * Returning it without storing it lets it destruct at the end of the caller's statement.
      *
      * @param  TestCase  $test  The running test case; a Pest closure passes `$this`.
      * @param  string  $command  The Artisan command signature to invoke.

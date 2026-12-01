@@ -328,7 +328,7 @@ final class CredentialRegistryEnumGenerator
      */
     private function extractYamlTypeList(string $block, string $listName): array
     {
-        // Allow lists whose last line has no trailing newline (fixtures / heredocs)
+        // Allow lists whose last line has no trailing newline (fixtures and here-documents)
         $pattern = '/:'.preg_quote($listName, '/').':\s*\n(?:  - [^\n]+(?:\n|$))+/';
         if (preg_match($pattern, $block, $m) !== 1) {
             return [];
