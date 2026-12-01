@@ -1,0 +1,11 @@
+{
+    "findings": [
+        {
+            "path": "src/ServiceProvider.php",
+            "marker": "// @pest-mutate-ignore: RemoveArrayItem",
+            "finding": "removes MORE than one mutant of a named mutator",
+            "detail": "RemoveArrayItem=4",
+            "reason": "One annotation covers the whole $vite property default: the outer item 'input', its two entries and 'publicDirectory' (four RemoveArrayItem mutants). A property default holds no executable line, so coverage reports every item as uncovered, and tests/Unit/ViteBuildTest.php pins the whole array against vite.config.js. A marker on each item cannot be used: the marker on 'input' reaches its two entries, so a marker on either entry would remove nothing (#98)."
+        }
+    ]
+}
