@@ -155,7 +155,7 @@ final class EnumDataUtils
             }
 
             // Only backed enum cases carry a backing value to key the map by;
-            // skip pure (non-backed) cases rather than fataling on getBackingValue().
+            // skip pure (non-backed) cases rather than failing fatally on getBackingValue().
             if (! $case instanceof \ReflectionEnumBackedCase) {
                 // Skip non-backed case. An enum is pure or backed as a whole, so
                 // either every case is skipped here or none is, and breaking out

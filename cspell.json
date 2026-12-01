@@ -1,0 +1,95 @@
+{
+    // The shared spell check (UAMS-Web/uams-claude-skills#173). The sync creates this file in a
+    // repository that takes the `spell` profile and never rewrites it afterward: the repository owns it.
+    // Prefer a reword to a dictionary entry. A word only some files may use (a quoted rejected form, a
+    // tool's own spelling, an identifier fragment) belongs in an `overrides` entry keyed to those files,
+    // never in project-words.txt, which admits it everywhere. The american-english-prose rule says why.
+    "version": "0.2",
+    "language": "en",
+    "dictionaryDefinitions": [
+        {
+            "name": "project-words",
+            "path": "./project-words.txt",
+            "addWords": true
+        }
+    ],
+    "dictionaries": ["project-words"],
+    "overrides": [
+        // Names and codes taken verbatim from the registries the generators read and the fixtures that
+        // model them: ISCED and ISCO classification titles, USPS and Census (TIGERweb) field names and
+        // place names, schema.org, CTDL and W3C vocabulary prefixes, MIME type tokens, curl option
+        // constants and the Peppol and French registry names. They cannot be reworded
+        // (american-english-prose, second category), and they are admitted only where those files use
+        // them rather than everywhere.
+        {
+            "filename": ["{src/Generation,src/Console,src/Imports,src/Attributes,tests,docs/wiki}/**", "README.md", "src/Generation/**/*.md"],
+            "words": [
+                "arealand", "areawater", "autauga", "bibo", "ceasn", "centlat", "centlon", "ceterms", "childrens",
+                "codelist", "countycc", "countyns", "credreg", "ctdl", "curlopt", "defaultranges", "difi", "dmodel",
+                "dprop", "encapsed", "eurostat", "exampleland", "followlocation", "funcstat", "gridley",
+                "hbci", "httpheader", "ianaonly", "intptlat", "intptlon", "iptc", "isceda", "iscedf",
+                "iscedp", "lsad", "lsadc", "macroenabled", "mtfcc", "noblanks",
+                "nullsafe", "ofallon", "officedocument", "openxmlformats", "organisation", "organisationsnummer",
+                "peppol", "presentationml", "qdata", "rdfs", "returntransfer",
+                "sdmx", "sdoowl", "sirene", "skos", "stusab", "stusps", "statens", "subtag",
+                "tigerweb", "vann", "varargs", "vefa", "verifyhost", "verifypeer", "xtensions", "addin", "apng",
+                "brien", "fallon", "anglais", "englisch", "terminologic", "nosuchext", "jpgm", "mitydigital", "finf", "doesnt",
+                "stringly", "aclass", "subclassing"
+            ]
+        },
+        // `ungatedJobs` is this test's own function name.
+        { "filename": "scripts/remote-ci-gate.test.mjs", "words": ["ungated"] },
+        // `scanForAssertNarrowings` is this script's own function name.
+        { "filename": "scripts/check-parallel-safe-tests.php", "words": ["narrowings"] },
+        // `Lede` names the issue-template section the shared writing-issues skill defines.
+        { "filename": ".github/ISSUE_TEMPLATE/**", "words": ["lede"] }
+    ],
+    // scripts/spell.mjs reads files with --dot so .github/ and .githooks/ are checked, which also makes
+    // every other dot-path reachable. Each exclusion below is deliberate.
+    // .claude/, .agents/ and .cursor/ hold the files the sync writes: their spelling is checked at
+    // the source, in UAMS-Web/uams-claude-skills, and a word list copied here for them would only
+    // grow. A repository with its own skills or rules there removes the entry that covers them.
+    "ignorePaths": [
+        ".git/**",
+        ".claude/**",
+        ".agents/**",
+        ".cursor/**",
+        "node_modules/**",
+        "vendor/**",
+        "public/build/**",
+        "public/vendor/**",
+        "build/**",
+        "dist/**",
+        "storage/**",
+        "bootstrap/cache/**",
+        "**/*.lock",
+        "package-lock.json",
+        "composer.lock",
+        // The 19 generated reference-data enums (the same list phpstan.neon.dist, phpunit.xml and
+        // rector.php carry). Their cases are verbatim registry data (ISO 639 and 3166 names, USPS and
+        // Census place names, ISCO and ISCED titles, schema.org vocabulary), so respelling one corrupts
+        // data that must mirror its source, and the next generator run restores it. A path exclusion,
+        // not a dictionary entry: the american-english-prose rule's second category.
+        "src/CanadianProvince.php",
+        "src/Country.php",
+        "src/County.php",
+        "src/CredentialRegistry.php",
+        "src/Currency.php",
+        "src/InternationalCodeDesignator.php",
+        "src/IscedA2011.php",
+        "src/IscedF2013.php",
+        "src/IscedP2011.php",
+        "src/Isco08.php",
+        "src/Language.php",
+        "src/LanguageBCP47.php",
+        "src/MimeType.php",
+        "src/SchemaDataType.php",
+        "src/SchemaEnumerationMember.php",
+        "src/SchemaProperty.php",
+        "src/SchemaType.php",
+        "src/State.php",
+        "src/ZipCode.php",
+        "project-words.txt"
+    ],
+    "ignoreRegExpList": []
+}

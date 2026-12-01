@@ -12,7 +12,7 @@ use UAMSWeb\Aether\Enums\Generation\Schema\SchemaJsonLdStructureAnalyzer;
  * add-on (#8).
  *
  * The class file has no load-time code (UAMS-Web/uams-statamic-archive#1008):
- * autoloading or including it, as Rector, PHPStan and the test suite do, or
+ * loading it through the autoloader or including it, as Rector, PHPStan and the test suite do, or
  * even executing it directly, only defines the class. The command line is
  * `scripts/analyze-schema-jsonld.php`, which calls `runCli()` with the class's
  * directory, and refuses to run where the add-on has no `vendor/` of its own,

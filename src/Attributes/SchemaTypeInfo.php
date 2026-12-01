@@ -25,7 +25,7 @@ final readonly class SchemaTypeInfo
      * @param  list<string>  $ancestors  All ancestor type names (transitive)
      * @param  list<string>  $descendants  All descendant type names (transitive)
      * @param  list<string>  $property_names  Property names for this type (domainIncludes + inheritance)
-     * @param  string  $slug  Sluggified type name (lowercase, spaces/hyphens → underscore) for scope handles, URLs
+     * @param  string  $slug  Slug form of the type name (lowercase, spaces/hyphens → underscore) for scope handles, URLs
      * @param  string|null  $superseded_by  Local name of the type or property that supersedes this type
      *                                      (schema:supersededBy), or null if not superseded
      * @param  list<string>  $members  For enumeration types only: local names of enumeration
