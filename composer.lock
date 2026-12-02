@@ -5512,16 +5512,16 @@
         },
         {
             "name": "statamic/cms",
-            "version": "v6.44.1",
+            "version": "v6.43.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/statamic/cms.git",
-                "reference": "5f31d7ee9224e89598507f176c0503899d14e793"
+                "reference": "71387ae6a13659529b135d87b0c5b8eafe2ca7c0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/statamic/cms/zipball/5f31d7ee9224e89598507f176c0503899d14e793",
-                "reference": "5f31d7ee9224e89598507f176c0503899d14e793",
+                "url": "https://api.github.com/repos/statamic/cms/zipball/71387ae6a13659529b135d87b0c5b8eafe2ca7c0",
+                "reference": "71387ae6a13659529b135d87b0c5b8eafe2ca7c0",
                 "shasum": ""
             },
             "require": {
@@ -5558,8 +5558,7 @@
                 "wilderborn/partyline": "^1.0"
             },
             "conflict": {
-                "algolia/algoliasearch-client-php": "<4.32",
-                "statamic/eloquent-driver": "<5.14.0"
+                "algolia/algoliasearch-client-php": "<4.32"
             },
             "require-dev": {
                 "algolia/algoliasearch-client-php": "^4.32",
@@ -5621,7 +5620,7 @@
             ],
             "support": {
                 "issues": "https://github.com/statamic/cms/issues",
-                "source": "https://github.com/statamic/cms/tree/v6.44.1"
+                "source": "https://github.com/statamic/cms/tree/v6.43.1"
             },
             "funding": [
                 {
@@ -5629,7 +5628,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-27T20:43:55+00:00"
+            "time": "2026-11-21T17:32:13+00:00"
         },
         {
             "name": "statamic/stringy",
