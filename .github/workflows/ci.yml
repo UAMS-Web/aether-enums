@@ -81,7 +81,8 @@ jobs:
     if: vars.RUN_REMOTE_CI != 'false'
     with:
       linux-only: true
-      mutate: false
+      mutate: true
+      mutate-timeout-minutes: 300
       mutate-paths: >-
         src
         :(exclude)src/CanadianProvince.php
