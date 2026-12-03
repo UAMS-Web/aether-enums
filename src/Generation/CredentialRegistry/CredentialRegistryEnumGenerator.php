@@ -918,6 +918,8 @@ PHP;
         $base = $candidate;
         $i = 2;
         while (isset($usedCaseNames[$candidate])) {
+            // Dropping the suffix leaves $candidate unchanged, so the loop never ends and no assertion can observe it
+            // @pest-mutate-ignore: ConcatRemoveRight
             $candidate = $base.$i;
             $i++;
         }

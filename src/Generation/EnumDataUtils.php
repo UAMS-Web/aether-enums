@@ -126,6 +126,10 @@ final class EnumDataUtils
         // Check if cache already contains the map
         if (isset($cache[$cacheKey])) {
             // Return the cached map
+            // The reuse test kills this mutant, but with the return removed every call rebuilds the map, and the
+            // per-case tests of the large enums (95.60 s and 41.29 s on one `CountyTest` pair) then outrun the
+            // mutant's time limit, which reports a timeout instead of a kill
+            // @pest-mutate-ignore: RemoveEarlyReturn
             return $cache[$cacheKey];
         }
 
