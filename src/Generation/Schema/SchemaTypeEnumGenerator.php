@@ -343,6 +343,8 @@ final class SchemaTypeEnumGenerator
 
         // Each pass that adds an id adds one that was not in the set, so the loop ends after at most one pass per node
         do {
+            // A pass flag that starts true never lets the loop end, so no assertion can observe the mutant, only a timeout
+            // @pest-mutate-ignore: FalseToTrue
             $addedThisPass = false;
             foreach ($graph as $node) {
                 $nodeId = $this->normalizeSchemaId($node['@id'] ?? null);
@@ -1169,6 +1171,8 @@ PHP;
     private function decodeHtmlEntitiesForPhpExport(string $html): string
     {
         $decoded = html_entity_decode($html, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        // Looping while the two are equal never ends for a string with no entity, so only a timeout can observe the mutant
+        // @pest-mutate-ignore: NotIdenticalToIdentical
         while ($decoded !== $html) {
             $html = $decoded;
             $decoded = html_entity_decode($html, ENT_QUOTES | ENT_HTML5, 'UTF-8');
