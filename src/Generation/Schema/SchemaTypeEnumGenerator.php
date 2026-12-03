@@ -1229,8 +1229,8 @@ PHP;
         $offset = 0;
         $out = '';
         while (preg_match($pattern, $text, $m, PREG_OFFSET_CAPTURE, $offset) === 1) {
-            $pos = $m[0][1];
-            $len = strlen($m[0][0]);
+            [$matched, $pos] = $m[0];
+            $len = strlen($matched);
             // Every description passes through decodeHtmlEntitiesForPhpExport(), which undoes this escaping, so it never shows
             // @pest-mutate-ignore: BitwiseOrToBitwiseAnd,UnwrapHtmlspecialchars
             $out .= htmlspecialchars(substr($text, $offset, $pos - $offset), ENT_QUOTES | ENT_HTML5, 'UTF-8');
