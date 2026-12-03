@@ -5512,16 +5512,16 @@
         },
         {
             "name": "statamic/cms",
-            "version": "v6.43.1",
+            "version": "v6.43.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/statamic/cms.git",
-                "reference": "71387ae6a13659529b135d87b0c5b8eafe2ca7c0"
+                "reference": "9269f2cc1ab7474ba32e0bc96c4ab0b0eb677e3f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/statamic/cms/zipball/71387ae6a13659529b135d87b0c5b8eafe2ca7c0",
-                "reference": "71387ae6a13659529b135d87b0c5b8eafe2ca7c0",
+                "url": "https://api.github.com/repos/statamic/cms/zipball/9269f2cc1ab7474ba32e0bc96c4ab0b0eb677e3f",
+                "reference": "9269f2cc1ab7474ba32e0bc96c4ab0b0eb677e3f",
                 "shasum": ""
             },
             "require": {
@@ -5620,7 +5620,7 @@
             ],
             "support": {
                 "issues": "https://github.com/statamic/cms/issues",
-                "source": "https://github.com/statamic/cms/tree/v6.43.1"
+                "source": "https://github.com/statamic/cms/tree/v6.43.2"
             },
             "funding": [
                 {
@@ -5628,7 +5628,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-21T17:32:13+00:00"
+            "time": "2026-11-23T21:14:15+00:00"
         },
         {
             "name": "statamic/stringy",
@@ -9729,16 +9729,16 @@
         },
         {
             "name": "webonyx/graphql-php",
-            "version": "v15.44.2",
+            "version": "v15.44.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webonyx/graphql-php.git",
-                "reference": "6add7ce7f743a701f22adb090e910d1689f5ece1"
+                "reference": "7b1a52a52d0959f06b21212a36fe2c0afdb209aa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webonyx/graphql-php/zipball/6add7ce7f743a701f22adb090e910d1689f5ece1",
-                "reference": "6add7ce7f743a701f22adb090e910d1689f5ece1",
+                "url": "https://api.github.com/repos/webonyx/graphql-php/zipball/7b1a52a52d0959f06b21212a36fe2c0afdb209aa",
+                "reference": "7b1a52a52d0959f06b21212a36fe2c0afdb209aa",
                 "shasum": ""
             },
             "require": {
@@ -9791,7 +9791,7 @@
             ],
             "support": {
                 "issues": "https://github.com/webonyx/graphql-php/issues",
-                "source": "https://github.com/webonyx/graphql-php/tree/v15.44.2"
+                "source": "https://github.com/webonyx/graphql-php/tree/v15.44.3"
             },
             "funding": [
                 {
@@ -9803,7 +9803,7 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2026-12-02T15:12:21+00:00"
+            "time": "2026-12-02T16:27:26+00:00"
         },
         {
             "name": "wilderborn/partyline",
