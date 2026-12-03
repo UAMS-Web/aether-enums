@@ -277,6 +277,47 @@ it('treats a mime-db path that cannot be read as missing', function (): void {
     expect($captured->php)->toContain(" * Total MIME types: 0\n");
 });
 
+it('treats a mime-db file that exists but cannot be opened as missing', function (): void {
+    $captured = (object) ['php' => ''];
+    File::partialMock()->shouldReceive('put')->once()->andReturnUsing(static function (string $path, string $php) use ($captured): int {
+        $captured->php = $php;
+
+        return \strlen($php);
+    });
+    // A wrapper whose path stats as a readable file but never opens, so file_get_contents() returns
+    // false after the existence check passes on every platform (reading a directory returns an empty
+    // string on Linux). Anonymous, because a named class in a test file breaks the PSR-4 autoload check.
+    $closedStream = new class
+    {
+        /** @var resource|null set by PHP on each instance */
+        public $context;
+
+        /**
+         * @return array{mode: int, size: int}
+         */
+        public function url_stat(string $path, int $flags): array
+        {
+            return ['mode' => 0100444, 'size' => 1];
+        }
+
+        public function stream_open(string $path, string $mode, int $options, ?string &$openedPath): bool
+        {
+            return false;
+        }
+    };
+    stream_wrapper_register('mime-db-closed', $closedStream::class);
+    set_error_handler(static fn (): bool => true);
+
+    try {
+        new MimeTypeEnumGenerator(static fn (string $url, array $headers, int $timeout): ?string => null, 'mime-db-closed://db.json')->generate();
+    } finally {
+        restore_error_handler();
+        stream_wrapper_unregister('mime-db-closed');
+    }
+
+    expect($captured->php)->toContain(" * Total MIME types: 0\n");
+});
+
 it('adds the extensions an IANA detail page lists and leaves a page without any alone', function (): void {
     $run = mimeTypeGenerate(static fn (string $url, array $headers, int $timeout): ?string => match ($url) {
         'https://www.iana.org/assignments/media-types/application.csv' => "Name\nx-one\nx-two\n",
