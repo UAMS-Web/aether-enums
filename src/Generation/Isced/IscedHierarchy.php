@@ -50,15 +50,11 @@ final class IscedHierarchy
     public static function ancestors(string $code, int $minTierLength, array $existing): array
     {
         $chain = [];
-        $walk = $code;
-        while (true) {
-            $parent = self::parentCode($walk, $minTierLength);
-            if ($parent === null) {
-                break;
-            }
-
+        // The loop ends when the walk reaches a code with no parent, so no mutant of the exit can hang it
+        $parent = self::parentCode($code, $minTierLength);
+        while ($parent !== null) {
             $chain[] = $parent;
-            $walk = $parent;
+            $parent = self::parentCode($parent, $minTierLength);
         }
 
         return array_values(array_filter(
