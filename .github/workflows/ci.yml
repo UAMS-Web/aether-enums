@@ -76,12 +76,12 @@ permissions:
 jobs:
   # The shared chain. Its checks report as `checks / <job name> (<operating system>)`.
   checks:
-    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.20.0
+    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.21.0
     # Budget kill-switch: see the RUN_REMOTE_CI note in the header.
     if: vars.RUN_REMOTE_CI != 'false'
     with:
       linux-only: true
-      mutate: false
+      mutate: true
       mutate-paths: >-
         src
         :(exclude)src/CanadianProvince.php
