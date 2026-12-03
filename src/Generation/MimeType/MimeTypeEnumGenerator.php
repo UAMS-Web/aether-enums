@@ -57,6 +57,8 @@ final class MimeTypeEnumGenerator
      */
     public function __construct(?\Closure $httpGet = null, ?string $mimeDbPath = null)
     {
+        // Ignoring the injected closure sends every fetch to the real sites, so the tests fetch from the network and run past any time limit, and only a timeout observes the mutant
+        // @pest-mutate-ignore: CoalesceRemoveLeft
         $this->httpGet = $httpGet ?? GeneratorUtils::httpGet(...);
         $this->mimeDbPath = $mimeDbPath ?? EnumPaths::root().'/node_modules/mime-db/db.json';
     }
@@ -1322,6 +1324,8 @@ final class MimeTypeEnumGenerator
                     $baseExtension = $numberMatches[1];
 
                     // Generate extensions for digits 0-9
+                    // Counting down from 0 never reaches the bound, so no assertion can observe the mutant, only a timeout
+                    // @pest-mutate-ignore: PostIncrementToPostDecrement
                     for ($i = 0; $i <= 9; $i++) {
                         // Add numbered extension variant
                         $extensions[] = $baseExtension.$i;
@@ -1488,6 +1492,8 @@ final class MimeTypeEnumGenerator
                 $baseExtension = $matches[1];
 
                 // Generate extensions for digits 0-9
+                // Counting down from 0 never reaches the bound, so no assertion can observe the mutant, only a timeout
+                // @pest-mutate-ignore: PostIncrementToPostDecrement
                 for ($i = 0; $i <= 9; $i++) {
                     // Add numbered extension variant
                     $extensions[] = \strtolower($baseExtension.$i);

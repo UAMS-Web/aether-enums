@@ -734,7 +734,17 @@ final class ZipCodeEnumGenerator
         $objectDepth = 0;
 
         // Loop through file character by character
-        while (($char = fgetc($handle)) !== false) {
+        while (true) {
+            // Read the next character
+            $char = fgetc($handle);
+
+            // Stop at the end of the file
+            // Neither mutant stops at the end of the file, so the loop never ends and only a timeout observes it
+            // @pest-mutate-ignore: BreakToContinue,FalseToTrue
+            if ($char === false) {
+                break;
+            }
+
             // ---
             // Find the results array: "results" after "data"
             // ---
