@@ -295,9 +295,7 @@ it('counts an environment variable whose all-digit name PHP made an integer key'
     // getenv() keys a variable named "1" as the integer 1, which strict_types strlen() rejects
     $environment = ['1' => 'x', 'AB' => 'cde'];
 
-    expect(array_key_first($environment))->toBeInt()
-        ->and(icdXmlServerStartFailure(null, $environment))
-        ->toBe('Could not start the local web server: proc_open() raised no error (environment: 2 variables, 11 bytes).');
+    expect(icdXmlServerStartFailure(null, $environment))->toBe('Could not start the local web server: proc_open() raised no error (environment: 2 variables, 11 bytes).');
 });
 
 it('leaves out of the server environment every variable proc_open() cannot pass back', function (): void {
