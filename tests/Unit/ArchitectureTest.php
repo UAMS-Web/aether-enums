@@ -2,9 +2,13 @@
 
 declare(strict_types=1);
 
+use UAMSWeb\Aether\Enums\ApStyleGregorianMonth;
 use UAMSWeb\Aether\Enums\Console\GenerateCountyEnum;
+use UAMSWeb\Aether\Enums\CountyInfo;
+use UAMSWeb\Aether\Enums\Generation\EnumDataUtils;
 use UAMSWeb\Aether\Enums\Generation\Isced\IscedAnnexLoader;
 use UAMSWeb\Aether\Enums\ServiceProvider;
+use UAMSWeb\Aether\Enums\ZipCode;
 
 /**
  * The hand-written classes a site calls at runtime stay off the framework and the filesystem: the
@@ -62,15 +66,15 @@ function architectureRuntimeClasses(): array
 
     sort($classes);
 
-    return [...$classes, 'UAMSWeb\\Aether\\Enums\\Attributes', 'UAMSWeb\\Aether\\Enums\\Generation\\EnumDataUtils'];
+    return [...$classes, 'UAMSWeb\\Aether\\Enums\\Attributes', EnumDataUtils::class];
 }
 
 it('reads the 19 generated enums from phpunit.xml and keeps the hand-written runtime classes', function (): void {
     $classes = architectureRuntimeClasses();
 
-    expect($classes)->not->toContain('UAMSWeb\\Aether\\Enums\\ZipCode')
-        ->and($classes)->toContain('UAMSWeb\\Aether\\Enums\\ApStyleGregorianMonth')
-        ->and($classes)->toContain('UAMSWeb\\Aether\\Enums\\CountyInfo')
+    expect($classes)->not->toContain(ZipCode::class)
+        ->and($classes)->toContain(ApStyleGregorianMonth::class)
+        ->and($classes)->toContain(CountyInfo::class)
         ->and($classes)->not->toContain(ServiceProvider::class);
 });
 
