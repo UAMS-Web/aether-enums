@@ -1,5 +1,3 @@
-Written against v0.2.1.
-
 Six enums list standard classifications: three ISCED editions, ISCO-08, the Credential Registry class terms and the ISO 6523 identifier schemes. All are in the `UAMSWeb\Aether\Enums` namespace.
 
 | Enum | Cases | Backing value (what `from()` takes) | Case name | Source |

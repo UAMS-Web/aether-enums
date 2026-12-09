@@ -1,5 +1,3 @@
-Written against v0.2.2.
-
 `Language` lists ISO 639 languages and `LanguageBCP47` lists BCP 47 language tags, both in the `UAMSWeb\Aether\Enums` namespace.
 
 | Enum | Cases | Backing value (what `from()` takes) | Example |

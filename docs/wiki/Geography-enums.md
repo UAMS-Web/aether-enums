@@ -1,5 +1,3 @@
-Written against v0.2.2.
-
 The five geography enums are `State`, `CanadianProvince`, `Country`, `County` and `ZipCode`, all in the `UAMSWeb\Aether\Enums` namespace. Each is a string-backed enum whose getters read data from an attribute on the case. Fields that no getter exposes are read from the attribute: see [Metadata attributes](Metadata-attributes.md).
 
 | Enum | Cases | Backing value (what `from()` takes) | Example |

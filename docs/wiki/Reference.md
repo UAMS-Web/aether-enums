@@ -1,5 +1,3 @@
-Written against v0.2.1.
-
 Everything in this add-on lives in the `UAMSWeb\Aether\Enums` namespace (`src/`). This page lists what the add-on registers with Statamic and Laravel, then indexes the reference pages for the enums and the commands.
 
 ## What the add-on registers

@@ -1,5 +1,3 @@
-Written against v0.2.1.
-
 A page needs the schema.org types and properties for structured data: what a type is, what it extends, and which properties it takes.
 
 ## Steps
