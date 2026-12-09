@@ -1,5 +1,3 @@
-Written against v0.2.2.
-
 Each enum case carries its data in a PHP attribute, and the enum's getter methods read that attribute. Eighteen attribute classes hold the data: eleven in the `UAMSWeb\Aether\Enums` namespace beside their enums, and seven in `UAMSWeb\Aether\Enums\Attributes`. The three ISCED enums share `IscedInfo`. Each class is a plain value object whose constructor properties are the fields below, in the order shown.
 
 | Attribute class | Enum | Fields |

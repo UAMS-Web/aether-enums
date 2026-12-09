@@ -1,5 +1,3 @@
-Written against v0.2.1.
-
 An upload check, a download header or a file icon needs the MIME type for a file extension, or the extensions that a MIME type string allows.
 
 ## Steps

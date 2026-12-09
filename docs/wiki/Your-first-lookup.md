@@ -1,5 +1,3 @@
-Written against v0.2.1.
-
 By the end of this page you will have read a U.S. state, a country and a currency from their enums, and you will know the one idea every enum here shares: a case has a **backing value** (a code, or an identifier) and **getter methods** that return its other facts.
 
 It assumes the add-on is installed (see [Installation (README)](https://github.com/UAMS-Web/aether-enums#installation)) in a Statamic site, and that the code below runs in the site's PHP, for example in `php artisan tinker`.

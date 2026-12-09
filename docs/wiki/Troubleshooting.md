@@ -1,5 +1,3 @@
-Written against v0.2.2.
-
 One entry per symptom, as you meet it: the message or behavior, its cause, and the fix.
 
 - [`"72201" is not a valid backing value for enum ...ZipCode`](#72201-is-not-a-valid-backing-value-for-enum-zipcode)

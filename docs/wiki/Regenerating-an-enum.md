@@ -1,5 +1,3 @@
-Written against v0.2.1.
-
 A source changed (a new ISO currency, a revised ISCO-08 index, a new schema.org release) and an enum has to be rebuilt from it.
 
 The generators are development tools. Each writes into `src/` of the checkout it runs from, so run them where that checkout is the add-on's own: a Statamic host whose `vendor/uams-web/aether-enums` is a symlink to a checkout, as [`docs/DEVELOPMENT.md`](https://github.com/UAMS-Web/aether-enums/blob/main/docs/DEVELOPMENT.md) sets up. They are not meant to run against a host's real `vendor/` copy.

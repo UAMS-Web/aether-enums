@@ -1,5 +1,3 @@
-Written against v0.2.1.
-
 The add-on registers nine Artisan commands that rebuild the enums from their sources. They are development tools: run them from a host whose `vendor/uams-web/aether-enums` is a symlink to a checkout of this add-on, so that the output lands in the checkout's `src/`. [Regenerating an enum](Regenerating-an-enum.md) walks through a run.
 
 | Command | Source | Writes | Output | Options |

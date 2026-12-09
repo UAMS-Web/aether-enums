@@ -1,5 +1,3 @@
-Written against v0.2.1.
-
 Four enums list the schema.org vocabulary, all in the `UAMSWeb\Aether\Enums` namespace. `generate:schema-type-enum` writes all four from the schema.org JSON-LD in one run.
 
 | Enum | Cases | Backing value (what `from()` takes) | Example |
