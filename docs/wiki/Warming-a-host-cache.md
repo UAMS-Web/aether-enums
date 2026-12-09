@@ -1,5 +1,3 @@
-Written against v0.2.1.
-
 A host keeps a cache keyed on schema.org types and wants it refreshed whenever `generate:schema-type-enum` regenerates the type list.
 
 The add-on has no cache of its own. It defines one interface, `UAMSWeb\Aether\Enums\Generation\Schema\AliasCacheWarmer`, with one method, and calls it after the enum files are written.

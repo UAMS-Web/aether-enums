@@ -1,5 +1,3 @@
-Written against v0.2.1.
-
 Three enums cover currencies, MIME types and Gregorian months, all in the `UAMSWeb\Aether\Enums` namespace.
 
 | Enum | Cases | Backing value (what `from()` takes) | Example |

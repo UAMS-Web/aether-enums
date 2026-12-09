@@ -1,5 +1,3 @@
-Written against v0.2.1.
-
 A form asks for a field of study or an occupation in steps (a broad group, then a narrower one), and the site needs the codes above and below a selection.
 
 `IscedA2011`, `IscedP2011`, `IscedF2013` and `Isco08` are hierarchies. Each case is backed by its code, and every case reports its place in the tree the same way.

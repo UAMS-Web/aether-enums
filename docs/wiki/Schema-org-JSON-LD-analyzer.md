@@ -1,5 +1,3 @@
-Written against v0.2.1.
-
 `scripts/analyze-schema-jsonld.php` reports the structure of the schema.org vocabulary that `generate:schema-type-enum` reads. It is for a person checking whether a new schema.org release changed the shape the generator relies on. [`src/Generation/Schema/schema-jsonld-normalization.md`](https://github.com/UAMS-Web/aether-enums/blob/main/src/Generation/Schema/schema-jsonld-normalization.md) describes that shape.
 
 ## What it reports

@@ -1,5 +1,3 @@
-Written against v0.2.1.
-
 Aether Enums holds the twenty reference-data enums that UAMS Statamic sites and the fieldtype add-on share (countries, currencies, languages, U.S. states, counties and ZIP codes, MIME types, schema.org vocabularies and several standard classifications), and the nine `generate:*` commands that rebuild them from their sources. It has no Control Panel screens, settings, routes, tags, permissions or fieldtypes: installing it makes the enums and the commands available.
 
 This wiki holds the documentation: walkthroughs and task guides for using the enums, the reference for every enum and command, and troubleshooting. The [README](https://github.com/UAMS-Web/aether-enums#readme) keeps the overview, the requirements, the installation and the table of enums with their case counts.

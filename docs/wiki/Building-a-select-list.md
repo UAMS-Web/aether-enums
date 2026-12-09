@@ -1,5 +1,3 @@
-Written against v0.2.1.
-
 A site needs the options of a form field, such as a state dropdown, built from an enum rather than typed by hand.
 
 ## Steps
