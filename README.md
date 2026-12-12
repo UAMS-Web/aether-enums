@@ -13,7 +13,7 @@ The enums UAMS Statamic sites read, and the commands that regenerate them from t
 composer require uams-web/aether-enums
 ```
 
-The add-on has no Control Panel screens and no settings. Installing it makes the enums and the generator commands available.
+The add-on has no Control Panel screens and no settings. Installing it makes the enums and the generator commands available, and registers the `entries_by_schema_type_<type>` entry picker scope and the `entry_schema_type_in` validation rule, which [the wiki](https://github.com/UAMS-Web/aether-enums/wiki/Filtering-entry-pickers-by-schema-type) describes.
 
 ## The enums
 

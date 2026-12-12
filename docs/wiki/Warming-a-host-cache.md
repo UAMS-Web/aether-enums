@@ -1,6 +1,6 @@
 A host keeps a cache keyed on schema.org types and wants it refreshed whenever `generate:schema-type-enum` regenerates the type list.
 
-The add-on has no cache of its own. It defines one interface, `UAMSWeb\Aether\Enums\Generation\Schema\AliasCacheWarmer`, with one method, and calls it after the enum files are written.
+The add-on defines one interface, `UAMSWeb\Aether\Enums\Generation\Schema\AliasCacheWarmer`, with one method, and calls it after the enum files are written. Its own implementation warms the alias list of the `entries_by_schema_type` scope; a host that binds one replaces it.
 
 ## Steps
 
@@ -29,7 +29,7 @@ The add-on has no cache of its own. It defines one interface, `UAMSWeb\Aether\En
 
 3. Run `php artisan generate:schema-type-enum`. After the four enum files are written, the command calls `warm()` with the generated type names, and prints `Warmed the alias cache of the host.` when the call returns.
 
-**Note:** with no binding, the step is skipped and nothing is printed about it.
+**Note:** with no host binding, the add-on's own warmer runs and the same line is printed.
 
 **Warning:** a `warm()` that throws does not fail the command. The enum files are already written, the exception is discarded, and the `Warmed` line is not printed, so its absence is the only sign that the warmer failed.
 

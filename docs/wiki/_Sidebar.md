@@ -13,6 +13,7 @@
 - [Reading the schema.org vocabulary](Reading-the-schema-org-vocabulary.md)
 - [Regenerating an enum](Regenerating-an-enum.md)
 - [Warming a host cache](Warming-a-host-cache.md)
+- [Filtering entry pickers by schema type](Filtering-entry-pickers-by-schema-type.md)
 
 **Troubleshooting**
 

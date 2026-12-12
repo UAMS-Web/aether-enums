@@ -15,7 +15,7 @@ it('is discovered by Statamic as an add-on', function (): void {
     expect(Addon::all()->map->package()->all())->toContain('uams-web/aether-enums');
 });
 
-it('registers all nine generator commands', function (): void {
+it('registers the nine generator commands and the alias cache command', function (): void {
     // Read the command names Artisan knows from the add-on's provider alone
     $registered = array_keys(Artisan::all());
 
@@ -29,5 +29,6 @@ it('registers all nine generator commands', function (): void {
         'generate:schema-type-enum',
         'generate:state-enum',
         'generate:zip-enum',
+        'scope-alias-cache',
     );
 });
