@@ -170,8 +170,18 @@ it('saves an entry of an allowed type or a descendant of one', function (mixed $
     'the type itself' => [['person']],
     'a descendant' => [['patient']],
     'nothing selected' => [[]],
-    'a single id' => ['person'],
 ]);
+
+it('accepts a single id that is not in a list', function (): void {
+    // The entries fieldtype always sends a list, so this calls the rule directly
+    $messages = [];
+
+    new EntrySchemaTypeIn('Person')->validate('location', 'person', function (string $message) use (&$messages): void {
+        $messages[] = $message;
+    });
+
+    expect($messages)->toBe([]);
+});
 
 it('allows each of several types', function (): void {
     expect(schemaTypeSaveErrors('entry_schema_type_in:Person,Organization', ['person', 'organization']))->toBe([]);

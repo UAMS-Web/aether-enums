@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
+use UAMSWeb\Aether\Enums\Cache\SchemaTypeAliasCacheWarmer;
 use UAMSWeb\Aether\Enums\Console\GenerateCredentialRegistryEnum;
 use UAMSWeb\Aether\Enums\Console\GenerateMimeTypeEnum;
 use UAMSWeb\Aether\Enums\Console\GenerateSchemaTypeEnum;
@@ -12,6 +14,7 @@ use UAMSWeb\Aether\Enums\Generation\EnumPaths;
 use UAMSWeb\Aether\Enums\Generation\MimeType\MimeTypeEnumGenerator;
 use UAMSWeb\Aether\Enums\Generation\Schema\AliasCacheWarmer;
 use UAMSWeb\Aether\Enums\Generation\Schema\SchemaTypeEnumGenerator;
+use UAMSWeb\Aether\Enums\Scopes\EntriesBySchemaType;
 
 /**
  * The `generate:credential-registry-enum`, `generate:schema-type-enum` and
@@ -174,20 +177,22 @@ it('builds the schema type generator with the alias cache warmer a host binds', 
     expect(vocabularyEnumCommandHeldWarmer(app(SchemaTypeEnumGenerator::class)))->toBe($warmer);
 });
 
-it('builds the schema type generator with no warmer when the host binds none', function (): void {
-    expect(vocabularyEnumCommandHeldWarmer(app(SchemaTypeEnumGenerator::class)))->toBeNull();
+it('builds the schema type generator with the add-on warmer when the host binds none', function (): void {
+    expect(vocabularyEnumCommandHeldWarmer(app(SchemaTypeEnumGenerator::class)))->toBeInstanceOf(SchemaTypeAliasCacheWarmer::class);
 });
 
-it('reports no warm and succeeds when the host binds no warmer', function (): void {
+it('warms the schema type scope aliases when the host binds no warmer', function (): void {
     $graph = json_encode(['@graph' => [
         ['@id' => 'schema:Thing', '@type' => 'rdfs:Class', 'rdfs:label' => 'Thing', 'rdfs:comment' => 'The most generic type of item.'],
     ]], JSON_THROW_ON_ERROR);
-    app()->instance(SchemaTypeEnumGenerator::class, new SchemaTypeEnumGenerator(static fn (string $url): string => $graph));
+    app()->instance(SchemaTypeEnumGenerator::class, new SchemaTypeEnumGenerator(static fn (string $url): string => $graph, app(AliasCacheWarmer::class)));
     vocabularyEnumCommandCapturedWrites(4);
 
     pendingArtisan($this, 'generate:schema-type-enum')
-        ->doesntExpectOutputToContain('Warmed')
+        ->expectsOutput('Warmed the alias cache of the host.')
         ->assertExitCode(0);
+
+    expect(Cache::get(EntriesBySchemaType::CACHE_KEY_ALIASES))->toBe(['entries_by_schema_type_thing']);
 });
 
 /**
