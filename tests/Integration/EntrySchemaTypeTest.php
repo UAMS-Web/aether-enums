@@ -285,8 +285,19 @@ it('leaves a handle a host scope already holds', function (): void {
         ->and(Scope::find('entries_by_schema_type_patient'))->toBeInstanceOf(EntriesBySchemaType::class);
 });
 
+it('registers the handle and its aliases when no scope is registered yet', function (): void {
+    $extensions = schemaTypeNarrow(app('statamic.extensions'), Illuminate\Support\Collection::class);
+    $extensions->forget(Statamic\Query\Scopes\Scope::class);
+
+    EntriesBySchemaType::register();
+
+    expect(Scope::find('entries_by_schema_type'))->toBeInstanceOf(EntriesBySchemaType::class)
+        ->and(Scope::find('entries_by_schema_type_patient'))->toBeInstanceOf(EntriesBySchemaType::class);
+});
+
 it('keys the alias list by the types it holds', function (): void {
-    expect(EntriesBySchemaType::cacheKey(['Person']))->not->toBe(EntriesBySchemaType::cacheKey(['Person', 'Patient']));
+    expect(EntriesBySchemaType::cacheKey(['Person']))->toStartWith('aether_enums_schema_type_aliases_')
+        ->not->toBe(EntriesBySchemaType::cacheKey(['Person', 'Patient']));
 });
 
 it('binds its warmer only when the host binds none', function (): void {
