@@ -114,7 +114,9 @@ class EntriesBySchemaType extends Scope
 
         $types = $this->typesNamedBy(Arr::wrap($values['queryScopes'] ?? []));
 
-        // `Thing` includes every type, and no known type leaves nothing to filter by
+        // `Thing` includes every type, and no known type leaves nothing to filter by. The type names
+        // are not numeric, so a loose comparison matches the same values.
+        // @pest-mutate-ignore: TrueToFalse
         if ($types === [] || \in_array('Thing', $types, true)) {
             return;
         }
@@ -169,6 +171,6 @@ class EntriesBySchemaType extends Scope
             $expanded = [...$expanded, $type, ...SchemaType::descendantsOf($type)];
         }
 
-        return array_values(array_unique($expanded));
+        return $expanded;
     }
 }

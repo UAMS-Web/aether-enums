@@ -174,13 +174,7 @@ it('saves an entry of an allowed type or a descendant of one', function (mixed $
 
 it('accepts a single id that is not in a list', function (): void {
     // The entries fieldtype always sends a list, so this calls the rule directly
-    $messages = [];
-
-    new EntrySchemaTypeIn('Person')->validate('location', 'person', function (string $message) use (&$messages): void {
-        $messages[] = $message;
-    });
-
-    expect($messages)->toBe([]);
+    expect(schemaTypeRuleErrors(['Person'], 'person'))->toBe([]);
 });
 
 it('allows each of several types', function (): void {
@@ -211,6 +205,53 @@ it('refuses a selection that is not an id', function (): void {
     });
 
     expect($messages)->toBe(['The selected entry () could not be found.']);
+});
+
+/**
+ * The messages the rule fails with when called directly, outside a field's own rules.
+ *
+ * @param  list<string>  $types
+ * @return list<string>
+ */
+function schemaTypeRuleErrors(array $types, mixed $value): array
+{
+    $messages = [];
+
+    new EntrySchemaTypeIn(...$types)->validate('location', $value, function (string $message) use (&$messages): void {
+        $messages[] = $message;
+    });
+
+    return $messages;
+}
+
+it('checks a single id that is not in a list', function (): void {
+    expect(schemaTypeRuleErrors(['Patient'], 'organization'))
+        ->toBe(['The selected entry has schema type "Organization". It must be one of: Patient.']);
+});
+
+it('passes over an empty selection', function (mixed $value): void {
+    expect(schemaTypeRuleErrors(['Patient'], $value))->toBe([]);
+})->with([
+    'null' => [null],
+    'an empty string' => [''],
+    'a list holding nothing' => [[null, '']],
+]);
+
+it('names each allowed type once and ignores an empty one', function (): void {
+    expect(schemaTypeRuleErrors(['', 'Patient', 'Patient'], 'organization'))
+        ->toBe(['The selected entry has schema type "Organization". It must be one of: Patient.']);
+});
+
+it('reads only the type names from a stored list', function (): void {
+    $entry = schemaTypeNarrow(Entry::make(), EntryItem::class);
+    $entry->collection('places');
+    $entry->id('mixed');
+    $entry->slug('mixed');
+    $entry->data(['schema' => ['type' => [7, 'Organization']]]);
+    $entry->save();
+
+    expect(schemaTypeRuleErrors(['Patient'], 'mixed'))
+        ->toBe(['The selected entry has schema type "Organization". It must be one of: Patient.']);
 });
 
 it('binds its warmer only when the host binds none', function (): void {

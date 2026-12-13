@@ -25,6 +25,8 @@ class ScopeAliasCache extends Command
     {
         $action = $this->argument('action');
 
+        // The action is a string, and the three names are not numeric, so a loose comparison matches the same values.
+        // @pest-mutate-ignore: TrueToFalse
         if (! \in_array($action, ['clear', 'warm', 'refresh'], true)) {
             $this->components->error('Invalid action. Must be: clear, warm, or refresh.');
 

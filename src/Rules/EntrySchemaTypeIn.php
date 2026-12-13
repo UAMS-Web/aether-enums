@@ -26,7 +26,7 @@ class EntrySchemaTypeIn implements ValidationRule
     /**
      * The allowed type names: the given types and their descendants.
      *
-     * @var list<string>
+     * @var array<int, string>
      */
     private readonly array $allowedTypes;
 
@@ -41,7 +41,7 @@ class EntrySchemaTypeIn implements ValidationRule
             $allowed = [...$allowed, $root, ...SchemaType::descendantsOf($root)];
         }
 
-        $this->allowedTypes = array_values(array_unique($allowed));
+        $this->allowedTypes = array_unique($allowed);
     }
 
     /**
@@ -80,12 +80,12 @@ class EntrySchemaTypeIn implements ValidationRule
      * The type names an entry's `schema` value holds, one or several.
      *
      * @param  mixed  $schema  The entry's `schema` value.
-     * @return list<string>
+     * @return array<array-key, string>
      */
     private function typesOf(mixed $schema): array
     {
         $type = \is_array($schema) ? ($schema['type'] ?? null) : null;
 
-        return array_values(array_filter(\is_array($type) ? $type : [$type], \is_string(...)));
+        return array_filter(\is_array($type) ? $type : [$type], \is_string(...));
     }
 }

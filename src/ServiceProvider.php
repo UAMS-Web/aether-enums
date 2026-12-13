@@ -104,8 +104,6 @@ class ServiceProvider extends AddonServiceProvider
     #[\Override]
     public function register(): void
     {
-        parent::register();
-
         $this->app->bindIf(AliasCacheWarmer::class, SchemaTypeAliasCacheWarmer::class);
     }
 
@@ -122,8 +120,8 @@ class ServiceProvider extends AddonServiceProvider
 
         Validator::extend(EntrySchemaTypeIn::NAME, static function (string $attribute, mixed $value, array $parameters, \Illuminate\Validation\Validator $validator): bool {
             /** @var list<string> $parameters */
-            new EntrySchemaTypeIn(...$parameters)->validate($attribute, $value, static function (mixed $message) use ($attribute, $validator): void {
-                $validator->errors()->add($attribute, \is_string($message) ? $message : '');
+            new EntrySchemaTypeIn(...$parameters)->validate($attribute, $value, static function (string $message) use ($attribute, $validator): void {
+                $validator->errors()->add($attribute, $message);
             });
 
             // The rule has already recorded its own message
