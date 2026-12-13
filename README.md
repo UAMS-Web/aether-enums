@@ -13,7 +13,7 @@ The enums UAMS Statamic sites read, and the commands that regenerate them from t
 composer require uams-web/aether-enums
 ```
 
-The add-on has no Control Panel screens and no settings. Installing it makes the enums and the generator commands available.
+The add-on has no Control Panel screens and no settings. Installing it makes the enums and the generator commands available, and registers the `entries_by_schema_type_<type>` entry picker scope and the `entry_schema_type_in` validation rule, which [the wiki](https://github.com/UAMS-Web/aether-enums/wiki/Filtering-entry-pickers-by-schema-type) describes.
 
 ## The enums
 
@@ -64,7 +64,7 @@ Each generator writes into `src/` of a checkout of this add-on. `generate:county
 
 ### Warming a host's cache after `generate:schema-type-enum`
 
-A host that keeps a cache keyed on schema types can have `generate:schema-type-enum` warm it. Bind an implementation of `UAMSWeb\Aether\Enums\Generation\Schema\AliasCacheWarmer` in the container; the command calls `warm()` with the generated type names and reports that it did. With no binding the step is skipped.
+A host that keeps a cache keyed on schema types can have `generate:schema-type-enum` warm it. Bind an implementation of `UAMSWeb\Aether\Enums\Generation\Schema\AliasCacheWarmer` in the container; the command calls `warm()` with the generated type names and reports that it did. With no host binding, the add-on warms the alias list of its `entries_by_schema_type` scope instead.
 
 ### Analyzing the schema.org JSON-LD
 

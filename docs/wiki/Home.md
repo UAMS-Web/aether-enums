@@ -1,4 +1,4 @@
-Aether Enums holds the twenty reference-data enums that UAMS Statamic sites and the fieldtype add-on share (countries, currencies, languages, U.S. states, counties and ZIP codes, MIME types, schema.org vocabularies and several standard classifications), and the nine `generate:*` commands that rebuild them from their sources. It has no Control Panel screens, settings, routes, tags, permissions or fieldtypes: installing it makes the enums and the commands available.
+Aether Enums holds the twenty reference-data enums that UAMS Statamic sites and the fieldtype add-on share (countries, currencies, languages, U.S. states, counties and ZIP codes, MIME types, schema.org vocabularies and several standard classifications), and the nine `generate:*` commands that rebuild them from their sources. It also registers an entry picker scope and a validation rule by schema.org type. It has no Control Panel screens, settings, routes, tags, permissions or fieldtypes.
 
 This wiki holds the documentation: walkthroughs and task guides for using the enums, the reference for every enum and command, and troubleshooting. The [README](https://github.com/UAMS-Web/aether-enums#readme) keeps the overview, the requirements, the installation and the table of enums with their case counts.
 
@@ -15,6 +15,7 @@ This wiki holds the documentation: walkthroughs and task guides for using the en
 - [Reading the schema.org vocabulary](Reading-the-schema-org-vocabulary.md): types, properties and their descriptions.
 - [Regenerating an enum](Regenerating-an-enum.md): run a generator from a checkout and review the result.
 - [Warming a host cache](Warming-a-host-cache.md): hook a host application into `generate:schema-type-enum`.
+- [Filtering entry pickers by schema type](Filtering-entry-pickers-by-schema-type.md): offer and accept only entries of a schema.org type.
 
 ## Troubleshooting
 

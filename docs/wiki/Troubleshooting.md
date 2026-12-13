@@ -57,9 +57,9 @@ A command printed `Wrote <path>`, and `git status` in the checkout is clean.
 
 The command wrote its four files, but the `Warmed the alias cache of the host.` line is absent.
 
-**Cause:** either no `AliasCacheWarmer` is bound in the host, or the bound one threw from `warm()`. The command discards that exception and still exits `0`.
+**Cause:** the bound `AliasCacheWarmer`, the add-on's own or the host's, threw from `warm()`. The command discards that exception and still exits `0`.
 
-**Fix:** bind the warmer, and check what `warm()` does when it fails. See [Warming a host cache](Warming-a-host-cache.md).
+**Fix:** check what `warm()` does when it fails; for the add-on's own warmer, check that the cache store is reachable. See [Warming a host cache](Warming-a-host-cache.md).
 
 ## The analyzer prints Error: ... vendor/autoload.php not found
 
