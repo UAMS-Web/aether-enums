@@ -7,10 +7,9 @@ namespace UAMSWeb\Aether\Enums\Generation\Schema;
 /**
  * Warms a host's cache of entries by schema type after the schema type enum is regenerated.
  *
- * The add-on has no cache of its own to warm. A host that keeps one binds an
- * implementation of this contract in the container, and
- * {@see SchemaTypeEnumGenerator} calls it with the generated type names. With no
- * binding the generator skips the step.
+ * {@see SchemaTypeEnumGenerator} calls the bound implementation with the generated
+ * type names. The add-on binds one that warms its schema type scope's alias list;
+ * a host that keeps a cache of its own binds its implementation in its place.
  */
 interface AliasCacheWarmer
 {

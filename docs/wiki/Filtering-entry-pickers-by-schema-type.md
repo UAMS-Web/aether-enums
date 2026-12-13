@@ -23,7 +23,7 @@ validate:
   - 'entry_schema_type_in:Person,Organization'
 ```
 
-The rule reads each selected entry's `schema.type`. A missing entry, or one of another type, fails with a message naming the type found and the types allowed.
+The rule reads each selected entry's `schema.type`. An entry of another type fails with a message naming the type found and the types allowed. An id that names no entry fails with a message naming the id.
 
 ## The alias cache
 
@@ -31,7 +31,7 @@ The list of aliases is cached. `generate:schema-type-enum` warms it (see [Warmin
 
 ## Alongside a host's own copies
 
-A host that defines a scope or a rule with the same handle keeps working. For the rule, the host's own registration wins.
+A host that defines a scope or a rule with the same handle keeps working, because its own registration wins.
 
 ## Reference
 

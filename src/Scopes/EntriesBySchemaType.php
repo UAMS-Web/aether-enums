@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace UAMSWeb\Aether\Enums\Scopes;
 
 use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Statamic\Query\Builder;
@@ -25,8 +26,8 @@ use UAMSWeb\Aether\Enums\SchemaType;
  */
 class EntriesBySchemaType extends Scope
 {
-    /** The cache key the alias list is stored under. */
-    public const string CACHE_KEY_ALIASES = 'entries_by_schema_type_aliases_v2';
+    /** The start of the cache key the alias list is stored under. */
+    private const string CACHE_KEY_PREFIX = 'aether_enums_schema_type_aliases_';
 
     /** The path a chained schema type field stores its selections at. */
     private const string SELECTIONS_PATH = 'schema_type->selections';
@@ -39,6 +40,33 @@ class EntriesBySchemaType extends Scope
     protected static $handle = 'entries_by_schema_type';
 
     /**
+     * Register the handle and its aliases, leaving any that are already taken.
+     *
+     * A host's own scope of the same handle registers first, and keeps it.
+     */
+    #[\Override]
+    public static function register(): void
+    {
+        $extensions = app('statamic.extensions');
+        $registered = $extensions[Scope::class] ?? null;
+        $ours = array_fill_keys([static::$handle, ...static::aliases()], static::class);
+
+        // A union keeps the class a handle already names
+        $extensions[Scope::class] = ($registered instanceof Collection ? $registered : collect())->union($ours);
+    }
+
+    /**
+     * The cache key for the alias list of the given types. It changes with the
+     * list, so an upgrade that adds a type does not read the old list.
+     *
+     * @param  list<string>  $typeNames  Schema.org type names.
+     */
+    public static function cacheKey(array $typeNames): string
+    {
+        return self::CACHE_KEY_PREFIX.hash('xxh128', implode(',', $typeNames));
+    }
+
+    /**
      * One alias per schema.org type, so a type can be named in a scope handle.
      *
      * The list is cached. A cache that cannot be reached while the add-on boots
@@ -48,11 +76,13 @@ class EntriesBySchemaType extends Scope
      */
     public static function aliases(): array
     {
+        $typeNames = self::typeNames();
+
         try {
             /** @var list<string> */
-            return Cache::rememberForever(self::CACHE_KEY_ALIASES, fn (): array => self::aliasesFor(self::typeNames()));
+            return Cache::rememberForever(self::cacheKey($typeNames), fn (): array => self::aliasesFor($typeNames));
         } catch (\Throwable) {
-            return self::aliasesFor(self::typeNames());
+            return self::aliasesFor($typeNames);
         }
     }
 
@@ -61,7 +91,7 @@ class EntriesBySchemaType extends Scope
      */
     public static function clearAliasesCache(): void
     {
-        Cache::forget(self::CACHE_KEY_ALIASES);
+        Cache::forget(self::cacheKey(self::typeNames()));
     }
 
     /**
@@ -72,7 +102,7 @@ class EntriesBySchemaType extends Scope
      */
     public static function warmAliasesCache(array $typeNames): void
     {
-        Cache::forever(self::CACHE_KEY_ALIASES, self::aliasesFor($typeNames));
+        Cache::forever(self::cacheKey($typeNames), self::aliasesFor($typeNames));
     }
 
     /**

@@ -192,7 +192,7 @@ it('warms the schema type scope aliases when the host binds no warmer', function
         ->expectsOutput('Warmed the alias cache of the host.')
         ->assertExitCode(0);
 
-    expect(Cache::get(EntriesBySchemaType::CACHE_KEY_ALIASES))->toBe(['entries_by_schema_type_thing']);
+    expect(Cache::get(EntriesBySchemaType::cacheKey(['Thing'])))->toBe(['entries_by_schema_type_thing']);
 });
 
 /**

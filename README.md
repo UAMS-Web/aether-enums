@@ -64,7 +64,7 @@ Each generator writes into `src/` of a checkout of this add-on. `generate:county
 
 ### Warming a host's cache after `generate:schema-type-enum`
 
-A host that keeps a cache keyed on schema types can have `generate:schema-type-enum` warm it. Bind an implementation of `UAMSWeb\Aether\Enums\Generation\Schema\AliasCacheWarmer` in the container; the command calls `warm()` with the generated type names and reports that it did. With no binding the step is skipped.
+A host that keeps a cache keyed on schema types can have `generate:schema-type-enum` warm it. Bind an implementation of `UAMSWeb\Aether\Enums\Generation\Schema\AliasCacheWarmer` in the container; the command calls `warm()` with the generated type names and reports that it did. With no host binding, the add-on warms the alias list of its `entries_by_schema_type` scope instead.
 
 ### Analyzing the schema.org JSON-LD
 

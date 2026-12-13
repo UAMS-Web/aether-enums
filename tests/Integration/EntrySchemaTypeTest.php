@@ -254,6 +254,41 @@ it('reads only the type names from a stored list', function (): void {
         ->toBe(['The selected entry has schema type "Organization". It must be one of: Patient.']);
 });
 
+it('leaves a handle a host scope already holds', function (): void {
+    $host = new class extends Statamic\Query\Scopes\Scope
+    {
+        /** @var string */
+        protected static $handle = 'entries_by_schema_type';
+
+        /**
+         * @return list<string>
+         */
+        public static function aliases(): array
+        {
+            return ['entries_by_schema_type_person'];
+        }
+
+        /**
+         * @param  mixed  $query
+         * @param  array<string, mixed>  $values
+         */
+        public function apply($query, $values): void {}
+    };
+    $extensions = schemaTypeNarrow(app('statamic.extensions'), Illuminate\Support\Collection::class);
+    $extensions[Statamic\Query\Scopes\Scope::class] = collect();
+    $host::register();
+
+    EntriesBySchemaType::register();
+
+    expect(Scope::find('entries_by_schema_type'))->toBeInstanceOf($host::class)
+        ->and(Scope::find('entries_by_schema_type_person'))->toBeInstanceOf($host::class)
+        ->and(Scope::find('entries_by_schema_type_patient'))->toBeInstanceOf(EntriesBySchemaType::class);
+});
+
+it('keys the alias list by the types it holds', function (): void {
+    expect(EntriesBySchemaType::cacheKey(['Person']))->not->toBe(EntriesBySchemaType::cacheKey(['Person', 'Patient']));
+});
+
 it('binds its warmer only when the host binds none', function (): void {
     expect(app(AliasCacheWarmer::class))->toBeInstanceOf(SchemaTypeAliasCacheWarmer::class);
 
@@ -270,7 +305,7 @@ it('binds its warmer only when the host binds none', function (): void {
 it('warms the alias list with the generated type names', function (): void {
     new SchemaTypeAliasCacheWarmer()->warm(['AdministrativeArea', 'Person']);
 
-    expect(EntriesBySchemaType::aliases())
+    expect(Cache::get(EntriesBySchemaType::cacheKey(['AdministrativeArea', 'Person'])))
         ->toBe(['entries_by_schema_type_administrative_area', 'entries_by_schema_type_person']);
 });
 
@@ -281,7 +316,7 @@ it('builds the alias list when the cache cannot be reached', function (): void {
 });
 
 it('clears, warms and refreshes the alias cache', function (): void {
-    $key = EntriesBySchemaType::CACHE_KEY_ALIASES;
+    $key = EntriesBySchemaType::cacheKey(EntriesBySchemaType::typeNames());
     Cache::forever($key, ['stale']);
 
     pendingArtisan($this, 'scope-alias-cache', ['action' => 'clear'])
