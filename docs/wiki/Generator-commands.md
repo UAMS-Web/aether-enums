@@ -24,7 +24,7 @@ Every command prints the path of each file it writes (`Wrote <path>`, or `Output
 - **`generate:zip-enum --limit=<n>`** stops after `n` ZIP codes, which is useful for a trial run. The command reads the HUD bearer token from `config('services.hud.usps_api_token')`. When the token is absent or empty it makes no HUD request and writes a file with no cases, without an error. Run it with `php -d memory_limit=256M`.
 - **`generate:county-enum` and `generate:state-enum`** print the reason and exit `1` when the TIGERweb request fails (`Failed to fetch TIGERweb layer 1 counties`, `Failed to fetch TIGERweb states`).
 - **`generate:international-code-designator-enum`** prints `Failed to fetch or parse ICD XML` and exits `1` when the code list cannot be read.
-- **`generate:schema-type-enum`** calls the host's `AliasCacheWarmer` when one is bound: see [Warming a host cache](Warming-a-host-cache.md). It stops with an exception, rather than an exit code, when the JSON-LD cannot be downloaded (`Failed to fetch schema.org JSON-LD from <url>`) or has no `@graph` (`Invalid schema.org JSON-LD: missing @graph`).
+- **`generate:schema-type-enum`** calls the bound `AliasCacheWarmer` after writing the files: the host's when the host binds one, otherwise the add-on's own, which warms the alias list of the `entries_by_schema_type` scope. See [Warming a host cache](Warming-a-host-cache.md). It stops with an exception, rather than an exit code, when the JSON-LD cannot be downloaded (`Failed to fetch schema.org JSON-LD from <url>`) or has no `@graph` (`Invalid schema.org JSON-LD: missing @graph`).
 - **`generate:credential-registry-enum`** fetches its fixtures over the network and stops with `Failed to fetch: <url>` when one cannot be read.
 
 ## See also

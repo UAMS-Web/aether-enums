@@ -23,11 +23,11 @@ validate:
   - 'entry_schema_type_in:Person,Organization'
 ```
 
-The rule reads each selected entry's `schema.type`. An entry of another type fails with a message naming the type found and the types allowed. An id that names no entry fails with a message naming the id.
+The rule reads each selected entry's `schema.type` only. Unlike the scope, it does not read `schema_type.selections`, so an entry typed only through the chained field is offered by the picker and refused on save. An entry of another type, or with no `schema.type`, fails with a message naming the type found and the types allowed. An id that names no entry fails with a message naming the id.
 
 ## The alias cache
 
-The list of aliases is cached. `generate:schema-type-enum` warms it (see [Warming a host cache](Warming-a-host-cache.md)), and `php artisan scope-alias-cache clear|warm|refresh` manages it by hand.
+The list of aliases is cached. `generate:schema-type-enum` warms it unless the host binds its own `AliasCacheWarmer` (see [Warming a host cache](Warming-a-host-cache.md)), and `php artisan scope-alias-cache clear|warm|refresh` manages it by hand.
 
 ## Alongside a host's own copies
 
