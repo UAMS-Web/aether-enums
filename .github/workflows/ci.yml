@@ -72,9 +72,12 @@ on:
   schedule:
     - cron: '17 7 * * 1'
 
-# A new push to a pull request cancels that pull request's stale run.
+# A new push to a pull request cancels that pull request's stale run. Every other run gets a group of
+# its own, keyed on the commit: GitHub keeps one running and one pending run per group and cancels
+# the pending one when another is queued, whatever `cancel-in-progress` says, so a shared push
+# group would let a merge landing during a long run cancel the previous merge's run.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:

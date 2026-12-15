@@ -6,12 +6,15 @@ namespace UAMSWeb\Aether\Enums\Rules;
 
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Support\Arr;
 use Statamic\Entries\Entry as EntryItem;
 use Statamic\Facades\Entry;
 use UAMSWeb\Aether\Enums\SchemaType;
 
 /**
- * Requires each selected entry to carry a `schema.type` among the given types.
+ * Requires each selected entry to carry one of the given types, in `schema.type`
+ * or in `schema_type.selections`, the two places the `entries_by_schema_type`
+ * picker scope reads.
  *
  * A blueprint names it as `entry_schema_type_in:Person` or
  * `entry_schema_type_in:Person,Organization`. Each name also allows all its
@@ -63,7 +66,9 @@ class EntrySchemaTypeIn implements ValidationRule
                 return;
             }
 
-            $types = $this->typesOf($entry->get('schema'));
+            // `value()`, as the scope's query does, also reads what an entry inherits from its
+            // origin or its collection's `inject`
+            $types = $this->typesOf($entry->value('schema'), $entry->value('schema_type'));
 
             if (array_intersect($types, $this->allowedTypes) === []) {
                 $fail(__('aether-enums::validation.entry_schema_type_in.not_allowed', [
@@ -77,15 +82,19 @@ class EntrySchemaTypeIn implements ValidationRule
     }
 
     /**
-     * The type names an entry's `schema` value holds, one or several.
+     * The type names an entry holds: the flat `schema.type`, one or several, and
+     * the chained `schema_type.selections` path, which carries each ancestor.
      *
      * @param  mixed  $schema  The entry's `schema` value.
+     * @param  mixed  $schemaType  The entry's `schema_type` value.
      * @return array<array-key, string>
      */
-    private function typesOf(mixed $schema): array
+    private function typesOf(mixed $schema, mixed $schemaType): array
     {
         $type = \is_array($schema) ? ($schema['type'] ?? null) : null;
+        $selections = \is_array($schemaType) ? ($schemaType['selections'] ?? null) : null;
 
-        return array_filter(\is_array($type) ? $type : [$type], \is_string(...));
+        // Either field holds one name or a list of them; keep each name once
+        return array_unique(array_filter(Arr::flatten([$type, $selections]), \is_string(...)));
     }
 }
