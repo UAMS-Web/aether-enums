@@ -91,7 +91,6 @@ jobs:
     if: vars.RUN_REMOTE_CI != 'false'
     with:
       linux-only: true
-      mutate: false
       # Windows as well as Linux: see THE LEGS in the header.
       windows-jobs: pest
       # Both suites boot without a host application, so both are compared with the base branch.
