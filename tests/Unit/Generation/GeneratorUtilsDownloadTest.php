@@ -96,15 +96,3 @@ it('returns false when the destination cannot be opened', function (): void {
 
     expect($result)->toBeFalse();
 });
-
-beforeEach(function (): void {
-    $GLOBALS['probeStart'] = microtime(true);
-});
-
-afterEach(function (): void {
-    $GLOBALS['probeTimes'][] = sprintf('%.2f %s', microtime(true) - $GLOBALS['probeStart'], $this->name());
-});
-
-it('probe: prints the timings', function (): void {
-    $this->fail("TIMING GeneratorUtilsDownloadTest\nTIMING ".implode("\nTIMING ", $GLOBALS['probeTimes'] ?? []));
-});
