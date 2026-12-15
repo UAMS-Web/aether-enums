@@ -68,3 +68,16 @@ it('names the add-on root as the directory that holds package.json', function ()
     expect(EnumPaths::root())->toBe(dirname(__DIR__, 3))
         ->and(EnumPaths::root().DIRECTORY_SEPARATOR.'package.json')->toBeFile();
 });
+
+beforeEach(function (): void {
+    putenv('PROBE_START='.microtime(true));
+});
+
+afterEach(function (): void {
+    fwrite(STDERR, sprintf("\nTIMING GeneratorUtilsTest %.2f\n", microtime(true) - (float) getenv('PROBE_START')));
+    file_put_contents(sys_get_temp_dir().'/probe-GeneratorUtilsTest.txt', sprintf("%.2f\n", microtime(true) - (float) getenv('PROBE_START')), FILE_APPEND);
+});
+
+it('probe: prints the timings', function (): void {
+    expect((string) file_get_contents(sys_get_temp_dir().'/probe-GeneratorUtilsTest.txt'))->toBe('TIMING GeneratorUtilsTest');
+});

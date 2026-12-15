@@ -71,3 +71,16 @@ it('returns null for a refused connection', function (): void {
 it('gives up on a response slower than its timeout', function (): void {
     expect(generatorUtilsGet('/slow', ['headers' => ['Accept' => '*/*'], 'timeoutSeconds' => 1, 'userAgent' => 'Probe']))->toBeNull();
 });
+
+beforeEach(function (): void {
+    putenv('PROBE_START='.microtime(true));
+});
+
+afterEach(function (): void {
+    fwrite(STDERR, sprintf("\nTIMING GeneratorUtilsHttpGetTest %.2f\n", microtime(true) - (float) getenv('PROBE_START')));
+    file_put_contents(sys_get_temp_dir().'/probe-GeneratorUtilsHttpGetTest.txt', sprintf("%.2f\n", microtime(true) - (float) getenv('PROBE_START')), FILE_APPEND);
+});
+
+it('probe: prints the timings', function (): void {
+    expect((string) file_get_contents(sys_get_temp_dir().'/probe-GeneratorUtilsHttpGetTest.txt'))->toBe('TIMING GeneratorUtilsHttpGetTest');
+});
