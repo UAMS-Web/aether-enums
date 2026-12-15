@@ -68,3 +68,15 @@ it('names the add-on root as the directory that holds package.json', function ()
     expect(EnumPaths::root())->toBe(dirname(__DIR__, 3))
         ->and(EnumPaths::root().DIRECTORY_SEPARATOR.'package.json')->toBeFile();
 });
+
+beforeEach(function (): void {
+    $GLOBALS['probeStart'] = microtime(true);
+});
+
+afterEach(function (): void {
+    $GLOBALS['probeTimes'][] = sprintf('%.2f %s', microtime(true) - $GLOBALS['probeStart'], $this->name());
+});
+
+it('probe: prints the timings', function (): void {
+    $this->fail("TIMING GeneratorUtilsTest\nTIMING ".implode("\nTIMING ", $GLOBALS['probeTimes'] ?? []));
+});

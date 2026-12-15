@@ -71,3 +71,15 @@ it('returns null for a refused connection', function (): void {
 it('gives up on a response slower than its timeout', function (): void {
     expect(generatorUtilsGet('/slow', ['headers' => ['Accept' => '*/*'], 'timeoutSeconds' => 1, 'userAgent' => 'Probe']))->toBeNull();
 });
+
+beforeEach(function (): void {
+    $GLOBALS['probeStart'] = microtime(true);
+});
+
+afterEach(function (): void {
+    $GLOBALS['probeTimes'][] = sprintf('%.2f %s', microtime(true) - $GLOBALS['probeStart'], $this->name());
+});
+
+it('probe: prints the timings', function (): void {
+    $this->fail("TIMING GeneratorUtilsHttpGetTest\nTIMING ".implode("\nTIMING ", $GLOBALS['probeTimes'] ?? []));
+});
