@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use Symfony\Component\Yaml\Yaml;
+
 /**
  * The README's stated requirements and license must follow `composer.json`,
  * which is what a Packagist or Marketplace visitor and Composer itself read.
@@ -72,12 +74,13 @@ it('carries neither delivered job in ci.yml', function (): void {
         ->and($workflow)->not->toContain('check-mutation-instrument.php');
 });
 
-it('passes mutate: false to the shared CI call', function (): void {
-    // Read the workflow, so a change to the call there fails here
-    $workflow = (string) file_get_contents(dirname(__DIR__, 2).'/.github/workflows/ci.yml');
+it('leaves mutation on in the shared CI call', function (): void {
+    // Read the call itself, so a comment naming the input cannot satisfy this
+    $workflow = Yaml::parseFile(dirname(__DIR__, 2).'/.github/workflows/ci.yml');
+    $inputs = data_get($workflow, 'jobs.checks.with');
 
-    // Expect the call to turn the job off, and the README to name the input and what deleting it does
-    expect($workflow)->toContain('mutate: false');
+    // Expect the job to keep the chain's default, true, by passing no `mutate` input
+    expect($inputs)->toBeArray()->toHaveKey('mutate-paths')->not->toHaveKey('mutate');
 });
 
 it('points every README anchor at a heading that exists', function (): void {
