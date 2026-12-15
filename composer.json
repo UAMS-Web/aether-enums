@@ -106,7 +106,7 @@
         "test:parallel-safe": "@php scripts/check-parallel-safe-tests.php",
         "test:bands": [
             "@php .claude/skills/pest-testing/scripts/check-skip-baseline.php --report=junit-parallel.xml --baseline=tests/skip-baseline.json --band=parallel",
-            "@php .claude/skills/pest-testing/scripts/check-slowest-class.php --report=junit-parallel.xml --band=parallel"
+            "@php .claude/skills/pest-testing/scripts/check-slowest-class.php --report=junit-parallel.xml --band=parallel --share-floor=10"
         ],
         "test:scripts": [
             "node .claude/skills/writing-comments/scripts/check-no-emoji.mjs",
