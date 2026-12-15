@@ -23,7 +23,7 @@ validate:
   - 'entry_schema_type_in:Person,Organization'
 ```
 
-The rule reads the same two places as the scope: each selected entry's `schema.type` and `schema_type.selections`. An entry holding none of the allowed types fails with a message naming the types it holds and the types allowed. One difference is intended: for `Thing` the scope leaves the picker unfiltered, so it offers an entry with no type, and the rule refuses that entry. An id that names no entry fails with a message naming the id.
+The rule reads the same two places as the scope: each selected entry's `schema.type` and `schema_type.selections`. An entry holding none of the allowed types fails with a message naming the types it holds and the types allowed. Both include a type an entry inherits from its origin entry or its collection. Two differences remain. For `Thing` the scope leaves the picker unfiltered, so it offers an entry with no type, and the rule refuses that entry. The rule also accepts some entries the picker does not list: a type with two parents, such as `LocalBusiness`, chosen through one of them passes a rule for the other. An id that names no entry fails with a message naming the id.
 
 ## The alias cache
 

@@ -199,6 +199,27 @@ it('refuses a chained entry of another type, naming the types it holds', functio
         ->toBe(['The selected entry has schema type "Thing, Person, Patient". It must be one of: Organization.']);
 });
 
+it('names a type both fields hold once', function (): void {
+    $entry = schemaTypeNarrow(Entry::make(), EntryItem::class);
+    $entry->collection('places');
+    $entry->id('both');
+    $entry->slug('both');
+    $entry->data(['schema' => ['type' => 'Organization'], 'schema_type' => ['selections' => ['Organization']]]);
+    $entry->save();
+
+    expect(schemaTypeRuleErrors(['Patient'], 'both'))
+        ->toBe(['The selected entry has schema type "Organization". It must be one of: Patient.']);
+});
+
+it('reads a type an entry inherits from its collection, as the picker does', function (): void {
+    $places = schemaTypeNarrow(Collection::findByHandle('places'), Statamic\Entries\Collection::class);
+    $places->cascade(['schema' => ['type' => 'Person']]);
+    $places->save();
+
+    expect(schemaTypePickerIds(['entries_by_schema_type_person']))->toContain('untyped')
+        ->and(schemaTypeSaveErrors('entry_schema_type_in:Person', ['untyped']))->toBe([]);
+});
+
 it('refuses an entry with no schema type', function (): void {
     expect(schemaTypeSaveErrors('entry_schema_type_in:Patient', ['untyped']))
         ->toBe(['The selected entry has schema type "". It must be one of: Patient.']);

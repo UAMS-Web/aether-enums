@@ -6,6 +6,7 @@ namespace UAMSWeb\Aether\Enums\Rules;
 
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Support\Arr;
 use Statamic\Entries\Entry as EntryItem;
 use Statamic\Facades\Entry;
 use UAMSWeb\Aether\Enums\SchemaType;
@@ -65,7 +66,9 @@ class EntrySchemaTypeIn implements ValidationRule
                 return;
             }
 
-            $types = $this->typesOf($entry->get('schema'), $entry->get('schema_type'));
+            // `value()`, as the scope's query does, also reads what an entry inherits from its
+            // origin or its collection's `inject`
+            $types = $this->typesOf($entry->value('schema'), $entry->value('schema_type'));
 
             if (array_intersect($types, $this->allowedTypes) === []) {
                 $fail(__('aether-enums::validation.entry_schema_type_in.not_allowed', [
@@ -91,12 +94,7 @@ class EntrySchemaTypeIn implements ValidationRule
         $type = \is_array($schema) ? ($schema['type'] ?? null) : null;
         $selections = \is_array($schemaType) ? ($schemaType['selections'] ?? null) : null;
 
-        // Read each value as a list, then keep the names once each
-        $names = [
-            ...(\is_array($type) ? array_values($type) : [$type]),
-            ...(\is_array($selections) ? array_values($selections) : [$selections]),
-        ];
-
-        return array_unique(array_filter($names, \is_string(...)));
+        // Either field holds one name or a list of them; keep each name once
+        return array_unique(array_filter(Arr::flatten([$type, $selections]), \is_string(...)));
     }
 }
