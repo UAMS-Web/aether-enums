@@ -195,8 +195,8 @@ it('saves an entry typed only through the chained field, as the picker offers it
 ]);
 
 it('refuses a chained entry of another type, naming the types it holds', function (): void {
-    expect(schemaTypeRuleErrors(['Organization'], 'chained'))
-        ->toBe(['The selected entry has schema type "Thing, Person, Patient". It must be one of: Organization.']);
+    expect(schemaTypeRuleErrors(['Airline'], 'chained'))
+        ->toBe(['The selected entry has schema type "Thing, Person, Patient". It must be one of: Airline.']);
 });
 
 it('names a type both fields hold once', function (): void {
