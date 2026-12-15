@@ -96,16 +96,3 @@ it('returns false when the destination cannot be opened', function (): void {
 
     expect($result)->toBeFalse();
 });
-
-beforeEach(function (): void {
-    putenv('PROBE_START='.microtime(true));
-});
-
-afterEach(function (): void {
-    fwrite(STDERR, sprintf("\nTIMING GeneratorUtilsDownloadTest %.2f\n", microtime(true) - (float) getenv('PROBE_START')));
-    file_put_contents(sys_get_temp_dir().'/probe-GeneratorUtilsDownloadTest.txt', sprintf("%.2f\n", microtime(true) - (float) getenv('PROBE_START')), FILE_APPEND);
-});
-
-it('probe: prints the timings', function (): void {
-    expect((string) file_get_contents(sys_get_temp_dir().'/probe-GeneratorUtilsDownloadTest.txt'))->toBe('TIMING GeneratorUtilsDownloadTest');
-});
