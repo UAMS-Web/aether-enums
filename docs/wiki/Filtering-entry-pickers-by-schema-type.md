@@ -23,7 +23,7 @@ validate:
   - 'entry_schema_type_in:Person,Organization'
 ```
 
-The rule reads each selected entry's `schema.type` only. Unlike the scope, it does not read `schema_type.selections`, so an entry typed only through the chained field is offered by the picker and refused on save. An entry of another type, or with no `schema.type`, fails with a message naming the type found and the types allowed. An id that names no entry fails with a message naming the id.
+The rule reads the same two places as the scope: each selected entry's `schema.type` and `schema_type.selections`. An entry holding none of the allowed types fails with a message naming the types it holds and the types allowed. One difference is intended: for `Thing` the scope leaves the picker unfiltered, so it offers an entry with no type, and the rule refuses that entry. An id that names no entry fails with a message naming the id.
 
 ## The alias cache
 

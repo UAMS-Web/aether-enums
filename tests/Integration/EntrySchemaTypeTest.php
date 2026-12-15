@@ -187,6 +187,18 @@ it('refuses an entry of another type with a readable message', function (): void
     expect($errors)->toBe(['The selected entry has schema type "Organization". It must be one of: Patient.']);
 });
 
+it('saves an entry typed only through the chained field, as the picker offers it', function (string $rule): void {
+    expect(schemaTypeSaveErrors($rule, ['chained']))->toBe([]);
+})->with([
+    'its own type' => ['entry_schema_type_in:Patient'],
+    'an ancestor' => ['entry_schema_type_in:Person'],
+]);
+
+it('refuses a chained entry of another type, naming the types it holds', function (): void {
+    expect(schemaTypeRuleErrors(['Organization'], 'chained'))
+        ->toBe(['The selected entry has schema type "Thing, Person, Patient". It must be one of: Organization.']);
+});
+
 it('refuses an entry with no schema type', function (): void {
     expect(schemaTypeSaveErrors('entry_schema_type_in:Patient', ['untyped']))
         ->toBe(['The selected entry has schema type "". It must be one of: Patient.']);

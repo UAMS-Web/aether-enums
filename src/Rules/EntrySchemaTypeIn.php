@@ -11,7 +11,9 @@ use Statamic\Facades\Entry;
 use UAMSWeb\Aether\Enums\SchemaType;
 
 /**
- * Requires each selected entry to carry a `schema.type` among the given types.
+ * Requires each selected entry to carry one of the given types, in `schema.type`
+ * or in `schema_type.selections`, the two places the `entries_by_schema_type`
+ * picker scope reads.
  *
  * A blueprint names it as `entry_schema_type_in:Person` or
  * `entry_schema_type_in:Person,Organization`. Each name also allows all its
@@ -63,7 +65,7 @@ class EntrySchemaTypeIn implements ValidationRule
                 return;
             }
 
-            $types = $this->typesOf($entry->get('schema'));
+            $types = $this->typesOf($entry->get('schema'), $entry->get('schema_type'));
 
             if (array_intersect($types, $this->allowedTypes) === []) {
                 $fail(__('aether-enums::validation.entry_schema_type_in.not_allowed', [
@@ -77,15 +79,24 @@ class EntrySchemaTypeIn implements ValidationRule
     }
 
     /**
-     * The type names an entry's `schema` value holds, one or several.
+     * The type names an entry holds: the flat `schema.type`, one or several, and
+     * the chained `schema_type.selections` path, which carries each ancestor.
      *
      * @param  mixed  $schema  The entry's `schema` value.
+     * @param  mixed  $schemaType  The entry's `schema_type` value.
      * @return array<array-key, string>
      */
-    private function typesOf(mixed $schema): array
+    private function typesOf(mixed $schema, mixed $schemaType): array
     {
         $type = \is_array($schema) ? ($schema['type'] ?? null) : null;
+        $selections = \is_array($schemaType) ? ($schemaType['selections'] ?? null) : null;
 
-        return array_filter(\is_array($type) ? $type : [$type], \is_string(...));
+        // Read each value as a list, then keep the names once each
+        $names = [
+            ...(\is_array($type) ? array_values($type) : [$type]),
+            ...(\is_array($selections) ? array_values($selections) : [$selections]),
+        ];
+
+        return array_unique(array_filter($names, \is_string(...)));
     }
 }
