@@ -106,3 +106,20 @@ if (! function_exists('withLocalHttpServer')) {
         }
     }
 }
+
+/**
+ * The request headers the local server's `/echo` path reports, decoded.
+ *
+ * @return array<string, ?string>
+ */
+function generatorUtilsEcho(?string $json): array
+{
+    $decoded = json_decode((string) $json, true);
+    $echoed = [];
+
+    foreach (is_array($decoded) ? $decoded : [] as $name => $value) {
+        $echoed[(string) $name] = is_string($value) ? $value : null;
+    }
+
+    return $echoed;
+}
