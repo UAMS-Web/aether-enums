@@ -9,7 +9,13 @@ name: CI
 # repository's own: they are not in the chain, so they stay here as plain jobs.
 #
 # THE PIN. `uses:` names a release tag of the reusable workflow, never a branch, so a change to
-# the chain reaches this repository only when the tag here moves. Dependabot does not move it.
+# the chain reaches this repository only when the tag here moves, by hand or by a Dependabot
+# `github-actions` pull request.
+#
+# THE LEGS. Every job runs on Linux only, except `pest`, which also runs on Windows: the
+# generators and their tests behave differently by platform (docs/DECISIONS.md). No job runs on
+# macOS.
+#
 # THE MUTATION RUN. The `mutate` input is left at the chain's default, `true`, because `src/` holds
 # hand-written code (the `Generation` services, the `Console` commands, `EnumPaths`,
 # `ServiceProvider`) that a mutator changes. A pull request mutates the changed files under
@@ -82,6 +88,21 @@ jobs:
     if: vars.RUN_REMOTE_CI != 'false'
     with:
       linux-only: true
+      # Windows as well as Linux: see THE LEGS in the header.
+      windows-jobs: pest
+      # Both suites boot without a host application, so both are compared with the base branch.
+      changed-tests-paths: tests/Unit tests/Integration
+      # `resources/dist` is committed, because a Composer install does not run npm. A fresh build
+      # that differs from it, untracked files included, means the sources changed without a rebuild.
+      vite-build: true
+      vite-build-command: >-
+        npm run build &&
+        changes=$(git status --porcelain --untracked-files=all -- resources/dist) &&
+        if [ -n "$changes" ]; then echo "$changes";
+        echo "::error::resources/dist differs from a fresh build. Run npm run build and commit the result.";
+        exit 1; fi
+      # The `engines.npm` floor in package.json, which `.npmrc` enforces with engine-strict
+      npm-version: '^11.10.0'
       mutate-paths: >-
         src
         :(exclude)src/CanadianProvince.php
@@ -119,7 +140,7 @@ jobs:
           node-version: '22'
 
       # Fails, naming the two entries, when docs/DECISIONS.md is out of order.
-      - run: node scripts/check-decision-log-order.mjs
+      - run: node .claude/skills/decision-log/scripts/check-decision-log-order.mjs
 
 
   audit:
@@ -192,37 +213,6 @@ jobs:
       - run: npm ci
       - run: npm run spell
 
-  built-assets:
-    name: Built assets (resources/dist matches source)
-    runs-on: ubuntu-latest
-    # Budget kill-switch: see the RUN_REMOTE_CI note in the header.
-    if: vars.RUN_REMOTE_CI != 'false'
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: '22'
-
-      - name: Pin npm to the engines floor
-        run: npm install -g npm@^11.10.0
-
-      - run: npm ci
-
-      # The built files are committed, because a Composer install does not run npm. A fresh
-      # build that differs from what is committed means the sources changed without a rebuild.
-      - run: npm run build
-      - name: Fail if the committed build is out of date
-        run: |
-          changes=$(git status --porcelain -- resources/dist)
-          if [ -n "$changes" ]; then
-            echo "$changes"
-            echo "::error::resources/dist differs from a fresh build. Run npm run build and commit the result."
-            exit 1
-          fi
-
   parallel-safe:
     name: Parallel-safe tests (no shared state)
     runs-on: ubuntu-latest
@@ -239,19 +229,20 @@ jobs:
       - run: composer test:parallel-safe
 
   # The add-on promises `statamic/cms` at its `composer.json` constraint and PHP ^8.4, and every
-  # job above runs one combination. These legs run the dependency-sensitive checks (Larastan and
-  # Pest) against the others:
+  # job above runs one combination. These legs run the dependency-sensitive checks against the
+  # others:
   #   - lowest: the lowest `statamic/cms` the constraint allows, with the dependencies it needs
-  #     pulled to their lowest, so an API newer than the declared floor fails here.
-  #   - php85: the locked dependencies on PHP 8.5.
+  #     pulled to their lowest, so an API newer than the declared floor fails here (Larastan and
+  #     Pest).
+  #   - php85: the locked dependencies on PHP 8.5 (Pest only: `phpstan.neon.dist` pins
+  #     `phpVersion`, so Larastan would repeat `checks / PHPStan`).
   # The lowest bound is derived from the constraint in `composer.json`, never written here, so
   # raising the floor (when code starts to need a newer `statamic/cms` API) moves this leg with it.
-  # Check names carry no version number for the same reason: the ruleset's list stays stable.
   # Only the `statamic/cms` dependency closure is lowered; the dev tooling stays locked. The
   # update rewrites `composer.lock` in the runner only.
   # Two jobs rather than one matrix job: a job skipped by the RUN_REMOTE_CI gate is skipped before
-  # a matrix expands, so it would report the literal name `Compatibility (${{ matrix.name }})` and
-  # the two required checks below would never report. Each job's `name:` is a required check.
+  # a matrix expands, so it would report the literal name `Compatibility (${{ matrix.name }})`.
+  # Neither name is a required check; both reach `main`'s rules through `CI` below.
   compatibility-lowest:
     name: Compatibility (lowest statamic/cms)
     runs-on: ubuntu-latest
@@ -288,7 +279,6 @@ jobs:
       - name: Show the resolved statamic/cms
         run: composer show statamic/cms | grep -E '^(name|versions)'
 
-      - run: composer stan
       - run: composer test
 
   # The aggregate a ruleset requires; see THE `CI` AGGREGATE in the header. `always()` runs it
@@ -297,7 +287,7 @@ jobs:
   # otherwise fail on those skips and block every merge, where the switch means "nothing ran".
   ci:
     name: CI
-    needs: [checks, decision-log, audit, scripts, spell, built-assets, parallel-safe, compatibility-lowest, compatibility-php85]
+    needs: [checks, decision-log, audit, scripts, spell, parallel-safe, compatibility-lowest, compatibility-php85]
     if: always() && vars.RUN_REMOTE_CI != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 5

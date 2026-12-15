@@ -10,7 +10,7 @@ See the [`design-decision-forks`](../.claude/rules/design-decision-forks.md) rul
 
 ## How to add an entry
 
-Oldest first, one entry per closed decision, so **a new entry is appended to the end of the file**. Keep it terse; the issue carries the depth. Each entry is preceded by exactly one blank line, which `scripts/check-decision-log-order.mjs` enforces along with the date order. The file is marked `merge=union` in `.gitattributes`, so two branches that each append an entry merge without a conflict.
+Oldest first, one entry per closed decision, so **a new entry is appended to the end of the file**. Keep it terse; the issue carries the depth. Each entry is preceded by exactly one blank line, which `.claude/skills/decision-log/scripts/check-decision-log-order.mjs` enforces along with the date order. The file is marked `merge=union` in `.gitattributes`, so two branches that each append an entry merge without a conflict.
 
 ```markdown
 ## YYYY-MM-DD: <short decision title> (<#issue or area>)
@@ -57,3 +57,23 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** An empty string, which keeps the `string` type but merges "no code" with data that is falsy and can reach a select list or a URL, and makes a later move to `null` a second break. Keeping the throw and documenting it, which leaves four of five getters unusable on most cases and needs a `try/catch` in every caller.
 
 **Companion.** `UAMS-Web/aether-enums#66`, built in `UAMS-Web/aether-enums#70`.
+
+## 2026-12-14: Require `statamic/cms` `^6.43.2` (#170)
+
+**Decision.** `composer.json` requires `statamic/cms` `^6.43.2`, as every repository does.
+
+**Why.** The version in use is on the 6.43 line or later, so the older releases the constraint allowed were not tested.
+
+**Rejected.** Keeping `^6.35`, which declares support for releases no site runs.
+
+**Companion.** `UAMS-Web/aether-enums#170`.
+
+## 2026-12-14: Run `pest` on Windows as well as Linux, and nothing on macOS (#178)
+
+**Decision.** The shared chain's `pest` job also runs on Windows (`windows-jobs: pest`). Every other job stays on Linux.
+
+**Why.** The generators and their tests behave differently by platform, and development happens on Windows as well as macOS.
+
+**Rejected.** Linux only; Windows for `pest` and `mutate-ignore`; Windows and macOS.
+
+**Companion.** `UAMS-Web/aether-enums#178`, built in `UAMS-Web/aether-enums#181`.

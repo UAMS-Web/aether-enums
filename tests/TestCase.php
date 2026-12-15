@@ -28,13 +28,37 @@ abstract class TestCase extends AddonTestCase
      * A host discovers `maatwebsite/excel` through Laravel's package discovery;
      * Testbench does not, so the provider is added here.
      *
+     * It also gives a parallel worker its own add-on manifest. Testbench separates
+     * `services.php` and `packages.php` per worker but not Statamic's `addons.php`,
+     * and on Windows two workers rewriting one file can fail with "Access is
+     * denied". The variable has to be set before the providers register, so
+     * `getEnvironmentSetUp()` is too late.
+     *
      * @param  Application  $app  The application being configured.
      * @return list<class-string>
      */
     #[\Override]
     protected function getPackageProviders($app): array
     {
+        // Point Statamic at this worker's add-on manifest, if in a parallel run
+        $manifest = self::addonsManifestPath($_SERVER['TEST_TOKEN'] ?? null);
+        if ($manifest !== null) {
+            $_SERVER['STATAMIC_ADDONS_CACHE'] = $manifest;
+        }
+
         return [...parent::getPackageProviders($app), ExcelServiceProvider::class];
+    }
+
+    /**
+     * The add-on manifest path for a parallel worker token, relative to the
+     * application's base path, or null outside a parallel run.
+     *
+     * @param  mixed  $token  The parallel worker token, or null outside a parallel run.
+     * @return ?string The worker's manifest path, or null without a usable token.
+     */
+    public static function addonsManifestPath(mixed $token): ?string
+    {
+        return is_string($token) || is_int($token) ? "bootstrap/cache/test_{$token}_addons.php" : null;
     }
 
     /**

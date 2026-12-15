@@ -5,7 +5,7 @@ The enums UAMS Statamic sites read, and the commands that regenerate them from t
 ## Requirements
 
 - PHP 8.4 or later
-- Statamic 6.35 or later
+- Statamic 6.43.2 or later
 
 ## Installation
 
@@ -58,7 +58,7 @@ Each generator writes into `src/` of a checkout of this add-on. `generate:county
 | `generate:mime-type-enum` | the Apache MIME list and `mime-db` | `MimeType` |
 | `generate:schema-type-enum` | schema.org JSON-LD | `SchemaType`, `SchemaProperty`, `SchemaDataType`, `SchemaEnumerationMember` |
 | `generate:state-enum` | TIGERweb states layer | `State` |
-| `generate:zip-enum` | TIGERweb ZIP code layer | `ZipCode` |
+| `generate:zip-enum` | HUD USPS Crosswalk API | `ZipCode` |
 
 `generate:zip-enum` reads the HUD USPS crosswalk token from `config('services.hud.usps_api_token')`, which the host or test environment must set. `generate:mime-type-enum` reads `node_modules/mime-db/db.json`, so run `npm ci` first. `generate:isco-08-enum --local` reads the two workbooks in `src/Generation/Isco08/`; without it, the command downloads them or takes `--definitions` and `--index` paths. `generate:isco-08-enum` reads its workbooks through `maatwebsite/excel`, which the add-on requires.
 
