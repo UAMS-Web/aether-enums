@@ -106,6 +106,9 @@ jobs:
         exit 1; fi
       # The `engines.npm` floor in package.json, which `.npmrc` enforces with engine-strict
       npm-version: '^11.10.0'
+      # Runs `composer stan` and `composer test` against the newest `statamic/cms` the constraint allows,
+      # so a release that breaks the add-on on a fresh host fails here and not on a site.
+      compatibility-highest: true
       mutate-paths: >-
         src
         :(exclude)src/CanadianProvince.php
