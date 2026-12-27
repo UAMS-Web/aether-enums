@@ -41,9 +41,9 @@ A command printed `Wrote <path>`, and `git status` in the checkout is clean.
 
 `generate:zip-enum` succeeds and the file it wrote declares no cases.
 
-**Cause:** `config('services.hud.usps_api_token')` is `null` or an empty string, so the command makes no HUD request and renders an empty enum. It reports no error.
+**Cause:** `config('services.hud.usps_api_token')` is `null` or an empty string, so the command makes no HUD request and renders an empty enum. It reports no error. A token that HUD rejects, or a server that cannot be reached, gives the same result: each failed request is skipped without a message. When only some requests fail, the file lacks the ZIP codes of those states.
 
-**Fix:** set the token in the host's configuration and run the command again.
+**Fix:** set a valid token in the host's configuration and check that the server can be reached. A run that made requests keeps its result in the application cache for 24 hours, even an empty or partial one, and the next run writes that result again. So remove it with `php artisan cache:forget hud_zip_comprehensive_data` first (after a run with `--limit=<n>` the key is `hud_zip_comprehensive_data_limit_<n>`), then run the command again.
 
 ## The generated MimeType file lacks the mime-db types
 

@@ -4,7 +4,7 @@ The add-on registers a query scope and a validation rule for this. Both read the
 
 ## Filter the picker
 
-Name a scope alias in the field's `query_scopes`. The alias is `entries_by_schema_type_` followed by the type name in snake case:
+Name a scope alias in the field's `query_scopes`. The alias is `entries_by_schema_type_` followed by the type name in snake case. Every capital letter starts a new word, so a type whose name holds several in a row is split at each one: `APIReference` is `a_p_i_reference`, and `3DModel` is `3_d_model`.
 
 ```yaml
 type: entries

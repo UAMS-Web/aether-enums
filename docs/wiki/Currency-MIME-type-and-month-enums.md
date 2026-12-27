@@ -13,12 +13,14 @@ Three enums cover currencies, MIME types and Gregorian months, all in the `UAMSW
 | `name()` | `string`, the English name | `Euro`; `Currency::JPY->name()` is `Yen` |
 | `numeric()` | `string`, the ISO 4217 numeric code | |
 | `symbol()` | `string` | `€` |
-| `symbol_placement()` | `string`: `before`, `after` or `between`, where the symbol sits relative to the amount | `before` |
+| `symbol_placement()` | `string`: `before` or `after`, where the symbol sits relative to the amount | `before` |
 | `symbol_separation()` | `bool`, whether a space separates the symbol from the amount | `true` |
 | `minor_unit()` | `int`, the number of decimal places of the minor unit | `2`; `Currency::JPY->minor_unit()` is `0` |
-| `symbol_with_separator()` | `string`, the symbol with a space added on the side the separation puts it, or the bare symbol when there is no separation | ` €` (a space, then the symbol) |
+| `symbol_with_separator()` | `string`, the symbol with a space added, or the bare symbol when there is no separation. See the note below about the side the space is on. | ` €` (a space, then the symbol) |
 
 `Currency::USD->symbol_with_separator()` is `$`, with no space, because `USD` has no separation.
+
+**Note:** through v0.3.2 the space is on the outer side of the symbol, not between the symbol and the amount: `Currency::EUR` has the placement `before` and returns ` €`, and a currency with the placement `after` returns the symbol followed by a space. To print an amount, put the space in yourself with `symbol()`, `symbol_placement()` and `symbol_separation()`.
 
 ## MimeType
 
