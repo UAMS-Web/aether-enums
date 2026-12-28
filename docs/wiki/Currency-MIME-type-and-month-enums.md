@@ -16,11 +16,11 @@ Three enums cover currencies, MIME types and Gregorian months, all in the `UAMSW
 | `symbol_placement()` | `string`: `before` or `after`, where the symbol sits relative to the amount | `before` |
 | `symbol_separation()` | `bool`, whether a space separates the symbol from the amount | `true` |
 | `minor_unit()` | `int`, the number of decimal places of the minor unit | `2`; `Currency::JPY->minor_unit()` is `0` |
-| `symbol_with_separator()` | `string`, the symbol with a space added, or the bare symbol when there is no separation. See the note below about the side the space is on. | ` €` (a space, then the symbol) |
+| `symbol_with_separator()` | `string`, the symbol with a space on the side that faces the amount, or the bare symbol when there is no separation | `€ ` (the symbol, then a space, because the symbol comes before the amount) |
 
-`Currency::USD->symbol_with_separator()` is `$`, with no space, because `USD` has no separation.
+`Currency::USD->symbol_with_separator()` is `$`, with no space, because `USD` has no separation. For a currency whose symbol comes after the amount the space goes first: `Currency::SEK->symbol_with_separator()` is ` kr`, so `'10'.Currency::SEK->symbol_with_separator()` reads `10 kr`.
 
-**Note:** through v0.3.2 the space is on the outer side of the symbol, not between the symbol and the amount: `Currency::EUR` has the placement `before` and returns ` €`, and a currency with the placement `after` returns the symbol followed by a space. To print an amount, put the space in yourself with `symbol()`, `symbol_placement()` and `symbol_separation()`.
+Before `v0.3.3` the space was on the other side: `Currency::EUR->symbol_with_separator()` returned ` €`, which left the symbol touching the amount (`' €10'`). A caller that worked around it by trimming or reversing the result should drop the workaround.
 
 ## MimeType
 
