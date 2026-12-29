@@ -562,15 +562,15 @@ enum Currency: string
             if ($symbol_placement === 'before') {
                 // ---
                 // If the currency symbol is placed before the numeric amounts, add a space
-                // separator before the symbol
+                // separator after the symbol, between it and the amount
                 // ---
-                return " $symbol";
+                return "$symbol ";
             } elseif ($symbol_placement === 'after') { // Check if the symbol placement is 'after'
                 // ---
                 // If the currency symbol is placed after the numeric amounts, add a space
-                // separator after the symbol
+                // separator before the symbol, between the amount and it
                 // ---
-                return "$symbol ";
+                return " $symbol";
             } else { // Otherwise
                 // ---
                 // If the currency's symbol is placed between the numeric numeric amounts, return
