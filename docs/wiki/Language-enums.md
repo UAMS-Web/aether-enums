@@ -2,7 +2,7 @@
 
 | Enum | Cases | Backing value (what `from()` takes) | Example |
 | --- | --- | --- | --- |
-| `Language` | 8,037 | The ISO 639-3 code | `Language::from('eng')` |
+| `Language` | 8,037 | The ISO 639-3 code; for the 113 language groups that have none, such as `afa`, the ISO 639-5 code | `Language::from('eng')` |
 | `LanguageBCP47` | 8,268 | The BCP 47 subtag | `LanguageBCP47::from('en')` |
 
 Neither enum is a candidate for a dropdown of every case; filter by `type()` or `scope()` first, or look a code up with `from()` or `tryFrom()`.

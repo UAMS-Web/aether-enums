@@ -13,7 +13,7 @@ Three enums cover currencies, MIME types and Gregorian months, all in the `UAMSW
 | `name()` | `string`, the English name | `Euro`; `Currency::JPY->name()` is `Yen` |
 | `numeric()` | `string`, the ISO 4217 numeric code | |
 | `symbol()` | `string` | `€` |
-| `symbol_placement()` | `string`: `before`, `after` or `between`, where the symbol sits relative to the amount | `before` |
+| `symbol_placement()` | `string`: `before` or `after`, where the symbol sits relative to the amount | `before` |
 | `symbol_separation()` | `bool`, whether a space separates the symbol from the amount | `true` |
 | `minor_unit()` | `int`, the number of decimal places of the minor unit | `2`; `Currency::JPY->minor_unit()` is `0` |
 | `symbol_with_separator()` | `string`, the symbol with a space on the side that faces the amount, or the bare symbol when there is no separation | `€ ` (the symbol, then a space, because the symbol comes before the amount) |
