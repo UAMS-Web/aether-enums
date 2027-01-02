@@ -20,7 +20,7 @@ Three enums cover currencies, MIME types and Gregorian months, all in the `UAMSW
 
 `Currency::USD->symbol_with_separator()` is `$`, with no space, because `USD` has no separation. For a currency whose symbol comes after the amount the space goes first: `Currency::SEK->symbol_with_separator()` is ` kr`, so `'10'.Currency::SEK->symbol_with_separator()` reads `10 kr`.
 
-Before `v0.3.3` the space was on the other side: `Currency::EUR->symbol_with_separator()` returned ` €`, which left the symbol touching the amount (`' €10'`). A caller that worked around it by trimming or reversing the result should drop the workaround.
+In `v0.3.2` and earlier the space was on the other side: `Currency::EUR->symbol_with_separator()` returned ` €`, which left the symbol touching the amount (`' €10'`). A caller that worked around it by trimming or reversing the result should drop the workaround.
 
 ## MimeType
 
